@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="narrative">
@@ -80,11 +81,11 @@
       --focus: var(--primary);
 
       /* Narrative type scale */
-      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
-      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
-      --subhead-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem);
-      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+      --body-size: clamp(0.9rem, 0.88rem + 0.15vw, 0.96rem);
+      --label-size: clamp(0.66rem, 0.64rem + 0.1vw, 0.72rem);
 
       /* Spacing scale (4pt base) */
       --space-xs: 0.25rem;
@@ -182,7 +183,7 @@
       gap: var(--space-sm);
       font-family: var(--font-headline);
       font-weight: 700;
-      font-size: 1.125rem;
+      font-size: 1.0125rem;
       letter-spacing: var(--heading-tracking);
       color: var(--on-surface);
       text-decoration: none;
@@ -199,7 +200,7 @@
     }
     .nav-link {
       font-family: var(--font-body);
-      font-size: 0.9375rem;
+      font-size: 0.8438rem;
       font-weight: 500;
       color: var(--on-surface-variant);
       text-decoration: none;
@@ -228,7 +229,7 @@
       padding: 0 var(--space-lg);
       border-radius: var(--rounded);
       font-family: var(--font-headline);
-      font-size: 0.9375rem;
+      font-size: 0.8438rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -282,7 +283,7 @@
     .btn-sm {
       min-height: 44px;
       padding: 0 var(--space-md);
-      font-size: 0.875rem;
+      font-size: 0.7875rem;
     }
 
     /* Panels & Wells */
@@ -317,7 +318,7 @@
       line-height: 1.08;
     }
     .hero-lede {
-      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      font-size: clamp(0.975rem, 0.94rem + 0.2vw, 1.1rem);
       line-height: 1.55;
       color: var(--on-surface-variant);
       max-width: 56ch;
@@ -342,12 +343,12 @@
     }
     .pillar-title {
       font-family: var(--font-headline);
-      font-size: 0.9375rem;
+      font-size: 0.8438rem;
       font-weight: 600;
       color: var(--on-surface);
     }
     .pillar-desc {
-      font-size: 0.875rem;
+      font-size: 0.7875rem;
       line-height: 1.45;
       color: var(--on-surface-variant);
     }
@@ -381,7 +382,7 @@
     }
     .metric-value {
       font-family: var(--font-headline);
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       letter-spacing: var(--heading-tracking);
@@ -478,7 +479,7 @@
       background: var(--surface-container-low);
       color: var(--on-surface-variant);
       font-family: var(--font-headline);
-      font-size: 0.9375rem;
+      font-size: 0.8438rem;
       font-weight: 600;
       cursor: pointer;
       transition: background-color var(--dur-short) var(--ease-out),
@@ -529,7 +530,7 @@
       gap: var(--space-sm);
       align-items: start;
       color: var(--on-surface-variant);
-      font-size: 0.9375rem;
+      font-size: 0.8438rem;
     }
     .feature-list li strong {
       color: var(--on-surface);
@@ -578,7 +579,7 @@
       border-radius: var(--rounded);
       color: var(--on-surface);
       font-family: var(--font-body);
-      font-size: 0.9375rem;
+      font-size: 0.8438rem;
       transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
     }
     .select-control {
@@ -684,7 +685,7 @@
     }
     .carrier-name {
       font-family: var(--font-headline);
-      font-size: 0.9375rem;
+      font-size: 0.8438rem;
       font-weight: 600;
       color: var(--on-surface);
     }
@@ -731,7 +732,7 @@
     }
     .factor-val {
       font-family: var(--font-label);
-      font-size: 0.9375rem;
+      font-size: 0.8438rem;
       font-weight: 600;
       color: var(--on-surface);
     }
@@ -771,7 +772,7 @@
     }
     .raw-email-box {
       font-family: var(--font-label);
-      font-size: 0.8125rem;
+      font-size: 0.7313rem;
       line-height: 1.5;
       color: var(--on-surface-variant);
       background: var(--background);
@@ -796,7 +797,7 @@
       max-width: 85%;
       padding: var(--space-sm) var(--space-md);
       border-radius: var(--rounded);
-      font-size: 0.875rem;
+      font-size: 0.7875rem;
       line-height: 1.45;
       display: flex;
       flex-direction: column;
@@ -822,7 +823,7 @@
     }
     .sms-meta {
       font-family: var(--font-label);
-      font-size: 0.72rem;
+      font-size: 0.648rem;
       opacity: 0.85;
     }
 
@@ -852,7 +853,7 @@
     .aurora-table td {
       padding: var(--space-md);
       border-bottom: var(--hairline);
-      font-size: 0.9375rem;
+      font-size: 0.8438rem;
       color: var(--on-surface);
       vertical-align: top;
     }
@@ -881,7 +882,7 @@
     }
     .job-name {
       font-family: var(--font-label);
-      font-size: 0.9375rem;
+      font-size: 0.8438rem;
       font-weight: 600;
       color: var(--primary);
     }
@@ -937,7 +938,7 @@
       border-radius: var(--rounded);
       background: var(--background);
       border: var(--hairline);
-      font-size: 0.9375rem;
+      font-size: 0.8438rem;
     }
     .access-allow { color: var(--tertiary); flex-shrink: 0; margin-top: 2px; }
     .access-deny { color: var(--error); flex-shrink: 0; margin-top: 2px; }
@@ -985,7 +986,7 @@
     .inline-feedback {
       padding: var(--space-md);
       border-radius: var(--rounded);
-      font-size: 0.9375rem;
+      font-size: 0.8438rem;
       display: none;
     }
     .inline-feedback.visible {
@@ -1022,7 +1023,7 @@
       display: flex;
       flex-direction: column;
       gap: var(--space-xs);
-      font-size: 0.875rem;
+      font-size: 0.7875rem;
       color: var(--on-surface-variant);
     }
     .footer-link {
@@ -1088,6 +1089,45 @@
         scroll-behavior: auto !important;
       }
     }
+
+    /* ---- Polish: refined depth, rhythm and motion ---- */
+    body { letter-spacing: 0.005em; }
+    h1, h2, h3, h4 { text-wrap: balance; }
+    .hero-title { letter-spacing: -0.03em; }
+    .site-header { box-shadow: 0 1px 0 var(--outline-variant); }
+    .page-grid { gap: var(--space-2xl); }
+    .section-block { gap: var(--space-lg); }
+    .hero-section { padding-top: var(--space-lg); }
+    .panel, .table-wrap, .job-card, .role-tab-card {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 14px 34px -22px rgba(0,0,0,0.7);
+    }
+    .panel { padding: var(--space-lg); }
+    .job-card, .role-tab-card, .carrier-card-btn, .metric-tile {
+      transition: transform var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .job-card:hover, .role-tab-card:hover { transform: translateY(-2px); }
+    .carrier-card-btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--primary) 75%, transparent);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary);
+      filter: brightness(1.08);
+    }
+    .tab-btn { white-space: normal; }
+    .feature-list { gap: var(--space-sm); }
+    .feature-list li { line-height: 1.5; }
+    .aurora-table th, .aurora-table td { padding: var(--space-sm) var(--space-md); }
+    .aurora-table tbody tr:hover td { background: var(--surface-container-high); }
+    .aurora-table td { transition: background-color var(--dur-short) var(--ease-out); }
+    .metric-tile:hover { border-color: var(--outline); }
+    @media (max-width: 640px) {
+      .page-grid { gap: var(--space-xl); }
+      .panel { padding: var(--space-md); }
+      .tab-btn { flex: 1 1 auto; justify-content: center; }
+    }
   </style>
 </head>
 <body>
@@ -1104,8 +1144,9 @@
         <a href="#pilot" class="nav-link">Brokerage Pilot</a>
       </nav>
       <div class="nav-actions">
-        <a href="#pilot" class="btn btn-primary btn-sm">Start Brokerage Pilot</a>
+        <a href="https://carriershield-ai.bolt.host/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live App &rarr;</a>
       </div>
+
     </div>
   </header>
 
@@ -1118,7 +1159,7 @@
           CarrierShield AI gives freight brokerages a multi-tenant operations desk with three connected tools: instant FMCSA carrier vetting, AI-drafted shipper quote confirmations with mandatory human sign-off, and automated SMS driver check-calls that escalate on missed pings.
         </p>
         <div class="hero-cta-row">
-          <a href="#features" class="btn btn-primary">Explore Interactive Workbench</a>
+         <a href="https://carriershield-ai.bolt.host/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Live App &rarr;</a>
           <a href="#pilot" class="btn btn-secondary">Preview 2-Step Onboarding</a>
         </div>
         <div class="hero-pillars">
@@ -1144,7 +1185,7 @@
         <div class="telemetry-header">
           <div>
             <span class="data-label">Brokerage Compliance Baseline</span>
-            <h2 style="font-size: 1.125rem; margin-top: 2px;">Provisioned on Signup</h2>
+            <h2 style="font-size: 1.0125rem; margin-top: 2px;">Provisioned on Signup</h2>
           </div>
           <span class="status-chip chip-cyan">RLS Isolated</span>
         </div>
@@ -1172,7 +1213,7 @@
         </div>
         <div class="well">
           <span class="data-label">Dual-Mode Architecture</span>
-          <p style="font-size: 0.875rem; margin-top: 4px;">
+          <p style="font-size: 0.7875rem; margin-top: 4px;">
             Runs out of the box in <strong>Simulation Mode</strong> with 4 vetted carriers, 4 quote requests, and 4 active loads—then switches to live FMCSA SAFER, OpenAI, Twilio, and Resend as soon as server-side keys are added.
           </p>
         </div>
@@ -1209,7 +1250,7 @@
         <div class="feature-brief">
           <div>
             <span class="data-label">FMCSA SAFER + Custom Rules Engine</span>
-            <h3 style="font-size: 1.5rem; margin-top: 4px;">Catch double-brokering and shell authorities in seconds.</h3>
+            <h3 style="font-size: 1.35rem; margin-top: 4px;">Catch double-brokering and shell authorities in seconds.</h3>
           </div>
           <p>
             Look up any carrier by MC or DOT number—or upload a CSV roster for bulk screening—to compute a composite risk score from authority age, safety rating, out-of-service percentages, crash history, and insurance coverage.
@@ -1275,8 +1316,8 @@
 
           <div class="toggle-row">
             <div>
-              <span style="font-weight: 600; font-size: 0.9375rem; display: block;">Auto-block brand-new authority</span>
-              <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">Marks authorities under 30 days CRITICAL / BLOCKED immediately.</span>
+              <span style="font-weight: 600; font-size: 0.8438rem; display: block;">Auto-block brand-new authority</span>
+              <span style="font-size: 0.7313rem; color: var(--on-surface-variant);">Marks authorities under 30 days CRITICAL / BLOCKED immediately.</span>
             </div>
             <button id="toggle-autoblock" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Auto-block brand-new authority" onclick="toggleAutoBlock()">
               <span class="switch-thumb"></span>
@@ -1291,14 +1332,14 @@
             <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
               <div>
                 <span class="data-label">COI PDF Extractor</span>
-                <p style="font-size: 0.875rem; margin-top: 2px;">Drag a PDF file here or run a sample COI certificate parse against your active rules.</p>
+                <p style="font-size: 0.7875rem; margin-top: 2px;">Drag a PDF file here or run a sample COI certificate parse against your active rules.</p>
               </div>
               <div class="coi-actions">
                 <button type="button" class="btn btn-secondary btn-sm" onclick="parseSampleCoi('compliant')">Parse Valid COI</button>
                 <button type="button" class="btn btn-secondary btn-sm" onclick="parseSampleCoi('underinsured')">Parse Under-Insured COI</button>
               </div>
             </div>
-            <div id="coi-output" class="well" style="display: none; font-size: 0.875rem;"></div>
+            <div id="coi-output" class="well" style="display: none; font-size: 0.7875rem;"></div>
           </div>
         </div>
       </div>
@@ -1308,7 +1349,7 @@
         <div class="feature-brief">
           <div>
             <span class="data-label">parse-quote + Resend Dispatch</span>
-            <h3 style="font-size: 1.5rem; margin-top: 4px;">Turn unstructured shipper emails into ready-to-send quotes.</h3>
+            <h3 style="font-size: 1.35rem; margin-top: 4px;">Turn unstructured shipper emails into ready-to-send quotes.</h3>
           </div>
           <p>
             Incoming shipper quote requests are parsed automatically for origin, destination, equipment, weight, commodity, and dates. The engine calculates a suggested lane rate and drafts a reply—while keeping every outbound email gated behind human approval.
@@ -1364,7 +1405,7 @@
                   <span>Reject Quote</span>
                 </button>
               </div>
-              <span id="quote-action-note" class="mono-value" style="font-size: 0.8125rem; color: var(--on-surface-variant);">Human sign-off required before sending</span>
+              <span id="quote-action-note" class="mono-value" style="font-size: 0.7313rem; color: var(--on-surface-variant);">Human sign-off required before sending</span>
             </div>
           </div>
         </div>
@@ -1375,7 +1416,7 @@
         <div class="feature-brief">
           <div>
             <span class="data-label">check-call-cron + twilio-webhook</span>
-            <h3 style="font-size: 1.5rem; margin-top: 4px;">Automated SMS check-calls that surface silent drivers fast.</h3>
+            <h3 style="font-size: 1.35rem; margin-top: 4px;">Automated SMS check-calls that surface silent drivers fast.</h3>
           </div>
           <p>
             Eliminate dispatch phone tag. CarrierShield AI pings drivers by SMS on your brokerage interval (default 4 hours) and logs replies in a live chat timeline. Two consecutive missed check-calls automatically escalate the load across every attention list.
@@ -1424,7 +1465,7 @@
               <i data-lucide="bell-ring" aria-hidden="true" width="16" height="16"></i>
               <span>Simulate 4h Check-Call Miss (+1 Missed)</span>
             </button>
-            <span class="mono-value" style="font-size: 0.8125rem; color: var(--on-surface-variant);">2 consecutive misses = red escalation</span>
+            <span class="mono-value" style="font-size: 0.7313rem; color: var(--on-surface-variant);">2 consecutive misses = red escalation</span>
           </div>
         </div>
       </div>
@@ -1485,37 +1526,37 @@
           <div class="card-wrapper">
             <article class="job-card">
               <span class="job-name">vet-carrier</span>
-              <p style="font-size: 0.9375rem;">Executes FMCSA SAFER lookup and evaluates authority age, safety rating, OOS%, crash rate, and insurance limits against brokerage rules.</p>
+              <p style="font-size: 0.8438rem;">Executes FMCSA SAFER lookup and evaluates authority age, safety rating, OOS%, crash rate, and insurance limits against brokerage rules.</p>
             </article>
           </div>
           <div class="card-wrapper">
             <article class="job-card">
               <span class="job-name">parse-quote</span>
-              <p style="font-size: 0.9375rem;">Extracts origin, destination, equipment, weight, commodity, and dates from shipper emails and drafts a human-reviewable quote.</p>
+              <p style="font-size: 0.8438rem;">Extracts origin, destination, equipment, weight, commodity, and dates from shipper emails and drafts a human-reviewable quote.</p>
             </article>
           </div>
           <div class="card-wrapper">
             <article class="job-card">
               <span class="job-name">send-check-call</span>
-              <p style="font-size: 0.9375rem;">Dispatches outbound SMS location check-calls to the assigned driver and records timestamped delivery metadata on the load.</p>
+              <p style="font-size: 0.8438rem;">Dispatches outbound SMS location check-calls to the assigned driver and records timestamped delivery metadata on the load.</p>
             </article>
           </div>
           <div class="card-wrapper">
             <article class="job-card">
               <span class="job-name">twilio-webhook</span>
-              <p style="font-size: 0.9375rem;">Ingests inbound driver SMS replies in real time, appends them to the load's chat timeline, and clears consecutive-miss counters.</p>
+              <p style="font-size: 0.8438rem;">Ingests inbound driver SMS replies in real time, appends them to the load's chat timeline, and clears consecutive-miss counters.</p>
             </article>
           </div>
           <div class="card-wrapper">
             <article class="job-card">
               <span class="job-name">check-call-cron</span>
-              <p style="font-size: 0.9375rem;">Scheduled job polling all active loads on their brokerage interval and escalating loads that miss two consecutive driver check-calls.</p>
+              <p style="font-size: 0.8438rem;">Scheduled job polling all active loads on their brokerage interval and escalating loads that miss two consecutive driver check-calls.</p>
             </article>
           </div>
           <div class="card-wrapper">
             <article class="job-card">
               <span class="job-name">invite-team-member</span>
-              <p style="font-size: 0.9375rem;">Provisions dispatcher or admin accounts with temporary passwords, enforces password resets, revokes sessions, or removes members.</p>
+              <p style="font-size: 0.8438rem;">Provisions dispatcher or admin accounts with temporary passwords, enforces password resets, revokes sessions, or removes members.</p>
             </article>
           </div>
         </div>
@@ -1535,18 +1576,18 @@
       <div class="role-tabs">
         <button id="role-btn-super" class="role-tab-card role-gold" type="button" aria-pressed="true" onclick="selectRole('super')">
           <span class="data-label" style="color: var(--data-3);">Tier 01 / Platform Owner</span>
-          <span style="font-family: var(--font-headline); font-size: 1.125rem; font-weight: 600; color: var(--on-surface);">Super Admin</span>
-          <span style="font-size: 0.875rem; color: var(--on-surface-variant);">Manages client brokerages, subscriptions, and server-side API keys.</span>
+          <span style="font-family: var(--font-headline); font-size: 1.0125rem; font-weight: 600; color: var(--on-surface);">Super Admin</span>
+          <span style="font-size: 0.7875rem; color: var(--on-surface-variant);">Manages client brokerages, subscriptions, and server-side API keys.</span>
         </button>
         <button id="role-btn-admin" class="role-tab-card" type="button" aria-pressed="false" onclick="selectRole('admin')">
           <span class="data-label" style="color: var(--primary);">Tier 02 / Paying Client</span>
-          <span style="font-family: var(--font-headline); font-size: 1.125rem; font-weight: 600; color: var(--on-surface);">Brokerage Admin</span>
-          <span style="font-size: 0.875rem; color: var(--on-surface-variant);">Full brokerage workspace: operations, compliance rules, and team invites.</span>
+          <span style="font-family: var(--font-headline); font-size: 1.0125rem; font-weight: 600; color: var(--on-surface);">Brokerage Admin</span>
+          <span style="font-size: 0.7875rem; color: var(--on-surface-variant);">Full brokerage workspace: operations, compliance rules, and team invites.</span>
         </button>
         <button id="role-btn-dispatcher" class="role-tab-card" type="button" aria-pressed="false" onclick="selectRole('dispatcher')">
           <span class="data-label" style="color: var(--tertiary);">Tier 03 / Operations Desk</span>
-          <span style="font-family: var(--font-headline); font-size: 1.125rem; font-weight: 600; color: var(--on-surface);">Dispatcher</span>
-          <span style="font-size: 0.875rem; color: var(--on-surface-variant);">Focused work desk for vetting, quotes, and tracking with zero admin clutter.</span>
+          <span style="font-family: var(--font-headline); font-size: 1.0125rem; font-weight: 600; color: var(--on-surface);">Dispatcher</span>
+          <span style="font-size: 0.7875rem; color: var(--on-surface-variant);">Focused work desk for vetting, quotes, and tracking with zero admin clutter.</span>
         </button>
       </div>
 
@@ -1571,8 +1612,8 @@
               <span class="data-label">Sandbox Pilot</span>
               <span class="status-chip chip-low">Out-of-the-Box</span>
             </div>
-            <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">Simulation Mode Workspace</h3>
-            <p style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+            <h3 style="font-size: 1.215rem; margin-top: var(--space-xs);">Simulation Mode Workspace</h3>
+            <p style="font-size: 0.8438rem; margin-top: var(--space-xs);">
               Full access to all 3 operational tools, executive dashboard, custom compliance rules, and team invites preloaded with realistic carriers, quotes, and escalated loads.
             </p>
           </article>
@@ -1582,8 +1623,8 @@
               <span class="data-label">Production Brokerage</span>
               <span class="status-chip chip-cyan">Live Integrations</span>
             </div>
-            <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">Connected FMCSA, OpenAI, Twilio &amp; Resend</h3>
-            <p style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+            <h3 style="font-size: 1.215rem; margin-top: var(--space-xs);">Connected FMCSA, OpenAI, Twilio &amp; Resend</h3>
+            <p style="font-size: 0.8438rem; margin-top: var(--space-xs);">
               Platform-wide or per-tenant server-side keys activate real SAFER lookups, live COI PDF parsing, two-way driver SMS webhooks, and domain-verified rate confirmation emails.
             </p>
           </article>
@@ -1593,8 +1634,8 @@
               <span class="data-label">SaaS Operator</span>
               <span class="status-chip chip-medium">Multi-Tenant Control</span>
             </div>
-            <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">Super Admin Platform Fleet</h3>
-            <p style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+            <h3 style="font-size: 1.215rem; margin-top: var(--space-xs);">Super Admin Platform Fleet</h3>
+            <p style="font-size: 0.8438rem; margin-top: var(--space-xs);">
               Manage multiple paying brokerages, inspect aggregate vetting and quote volume, inject per-tenant demo API keys, and toggle subscription access in real time.
             </p>
           </article>
@@ -1604,7 +1645,7 @@
         <div class="panel">
           <div class="workbench-bar">
             <span class="data-label">Two-Step Brokerage Signup Preview</span>
-            <span class="mono-value" style="font-size: 0.8125rem; color: var(--primary);">Atomic DB Provisioning</span>
+            <span class="mono-value" style="font-size: 0.7313rem; color: var(--primary);">Atomic DB Provisioning</span>
           </div>
 
           <div class="wizard-steps-bar" style="margin-top: var(--space-md);">
@@ -1657,6 +1698,7 @@
             </div>
 
             <div id="wizard-feedback" class="inline-feedback" aria-live="polite"></div>
+            <a href="https://carriershield-ai.bolt.host/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Launch Live App &rarr;</a>
           </form>
         </div>
       </div>
@@ -1670,7 +1712,7 @@
           <i data-lucide="shield-check" aria-hidden="true" width="20" height="20"></i>
           <span>CarrierShield AI</span>
         </div>
-        <p style="font-size: 0.875rem; margin-top: var(--space-sm);">
+        <p style="font-size: 0.7875rem; margin-top: var(--space-sm);">
           Multi-tenant freight fraud prevention, quote inbox automation, and SMS driver tracking built for modern freight brokerages.
         </p>
       </div>
@@ -2033,7 +2075,7 @@
         <div class="vetting-top">
           <div>
             <span class="data-label">${carrier.mc} · ${carrier.dot}</span>
-            <h4 style="font-size: 1.25rem; margin-top: 2px;">${carrier.name}</h4>
+            <h4 style="font-size: 1.125rem; margin-top: 2px;">${carrier.name}</h4>
           </div>
           <span class="status-chip ${chipClass}">Risk Score: ${res.level}${res.blocked ? ` — AUTO-BLOCKED` : ``}</span>
         </div>
@@ -2055,7 +2097,7 @@
             <span class="factor-val">${carrier.autoLiability >= 1000000 ? `$1M` : formatCurrency(carrier.autoLiability)} / ${carrier.cargoCoverage >= 100000 ? `$` + (carrier.cargoCoverage / 1000) + `K` : formatCurrency(carrier.cargoCoverage)}</span>
           </div>
         </div>
-        <div style="font-size: 0.875rem; color: var(--on-surface);">
+        <div style="font-size: 0.7875rem; color: var(--on-surface);">
           <strong>Engine Verdict:</strong> ${res.reasons.join(` `)}
         </div>
       `;
@@ -2333,13 +2375,13 @@
       }).join(``);
 
       const guardHtml = data.guardrails.map(function (g) {
-        return `<li style="color: var(--on-surface-variant); font-size: 0.9375rem;">${g}</li>`;
+        return `<li style="color: var(--on-surface-variant); font-size: 0.8438rem;">${g}</li>`;
       }).join(``);
 
       panel.innerHTML = `
         <div style="display: flex; flex-direction: column; gap: var(--space-md);">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
-            <h3 style="font-size: 1.35rem;">${data.title}</h3>
+            <h3 style="font-size: 1.215rem;">${data.title}</h3>
             <span class="status-chip ${data.badgeClass}">${data.badge}</span>
           </div>
           <p>${data.summary}</p>
@@ -2347,7 +2389,7 @@
         </div>
         <div class="well" style="display: flex; flex-direction: column; gap: var(--space-md);">
           <span class="data-label">Security &amp; Isolation Guarantees</span>
-          <h4 style="font-size: 1.125rem;">${data.guardrailTitle}</h4>
+          <h4 style="font-size: 1.0125rem;">${data.guardrailTitle}</h4>
           <ul style="margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: var(--space-sm);">
             ${guardHtml}
           </ul>
@@ -2438,7 +2480,7 @@
 
       showWizardFeedback(`success`, `
         <strong style="color: var(--tertiary);">Atomic Provisioning Simulated for ${companyEl.value.trim()}</strong>
-        <div style="margin-top: 6px; font-size: 0.875rem; color: var(--on-surface-variant);">
+        <div style="margin-top: 6px; font-size: 0.7875rem; color: var(--on-surface-variant);">
           1. Tenant Record Created (${mcText} / ${dotText}) ·
           2. Brokerage Admin Profile Bound (${adminEmail}) ·
           3. Default Compliance Rules Initialized ($1M Auto, $100K Cargo, 90d MC Window, 4h Check-Call).
