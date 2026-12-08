@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>CarrierShield AI — Freight Fraud Prevention, Quote Automation &amp; Driver Tracking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: deep oceanic slate steps */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      /* Text */
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      /* Borders */
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      /* Accents */
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series, in order of use */
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Fonts */
+      --font-headline: 'Instrument Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --panel-gradient-alert: linear-gradient(180deg, #27181b 0%, #171113 100%);
+      --panel-gradient-gold: linear-gradient(180deg, #241f14 0%, #151410 100%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --sage-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --cyan-border: color-mix(in srgb, var(--primary) 35%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --amber-border: color-mix(in srgb, var(--data-3) 38%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --error-border: color-mix(in srgb, var(--error) 42%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --coral-border: color-mix(in srgb, var(--data-4) 38%, transparent);
+
+      /* Shared tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-3xl);
+      padding: 0 var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .mono-value {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Site Header */
+    .site-header {
+      border-bottom: var(--hairline);
+      background: var(--surface-container-low);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      text-decoration: none;
+    }
+    .brand-mark svg {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--primary);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn-danger {
+      background-color: var(--error-tint);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .btn-sage {
+      background-color: var(--sage-tint);
+      border-color: var(--sage-border);
+      color: var(--tertiary);
+    }
+    .btn-sage:hover:not(:disabled) {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Panels & Wells */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 56ch;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .hero-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .pillar-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .pillar-title {
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .pillar-desc {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    .hero-telemetry {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .telemetry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .metric-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .metric-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .metric-delta-cyan {
+      color: var(--primary);
+    }
+
+    /* Section Headers */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-width: 72ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+    }
+    .section-subtitle {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* Status Badges */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .chip-low {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sage-border);
+    }
+    .chip-medium {
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border: 1px solid var(--amber-border);
+    }
+    .chip-high {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border: 1px solid var(--coral-border);
+    }
+    .chip-critical {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+    .chip-cyan {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border: 1px solid var(--cyan-border);
+    }
+
+    /* Interactive Tabbed Workbench */
+    .workbench-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .feature-brief {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .feature-list li {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .feature-list li strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .feature-icon {
+      color: var(--primary);
+      margin-top: 3px;
+    }
+
+    /* Interactive App Surfaces inside Workbench */
+    .workbench-app {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .workbench-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    /* Inputs & Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+    .textarea-control {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .sms-reply-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    @media (max-width: 640px) {
+      .sms-reply-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      min-height: 44px;
+    }
+    .switch-btn {
+      min-width: 52px;
+      min-height: 30px;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-strong);
+      background: var(--surface-container-high);
+      position: relative;
+      cursor: pointer;
+      padding: 2px;
+      transition: background-color var(--dur-short) var(--ease-in-out);
+      flex-shrink: 0;
+    }
+    .switch-btn[aria-checked="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .switch-thumb {
+      display: block;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .switch-btn[aria-checked="true"] .switch-thumb {
+      transform: translateX(22px);
+      background: var(--on-primary);
+    }
+
+    /* Carrier Selector Pills */
+    .selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-sm);
+    }
+    .carrier-card-btn {
+      text-align: left;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .carrier-card-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .carrier-card-btn.selected {
+      background: var(--surface-container-high);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .carrier-card-btn.escalated {
+      background: var(--panel-gradient-alert);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    .carrier-name {
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .carrier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Vetting Breakdown */
+    .vetting-result {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .vetting-result.is-blocked {
+      background: var(--panel-gradient-alert);
+      border-color: var(--error-border);
+    }
+    .vetting-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .vetting-factors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: var(--space-sm);
+    }
+    .factor-box {
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .factor-val {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* COI Dropzone */
+    .coi-dropzone {
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .coi-dropzone.drag-over {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .coi-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Quote Inbox Layout */
+    .quote-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .extracted-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--space-sm);
+    }
+    .raw-email-box {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Load Tracking & SMS Chat Log */
+    .sms-thread {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-height: 250px;
+      overflow-y: auto;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .sms-bubble {
+      max-width: 85%;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sms-outbound {
+      align-self: flex-end;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--cyan-border);
+    }
+    .sms-inbound {
+      align-self: flex-start;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border: var(--hairline);
+    }
+    .sms-missed {
+      align-self: flex-start;
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+    .sms-meta {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      opacity: 0.85;
+    }
+
+    /* Tables (Simulation vs Live + Edge Functions) */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--panel-gradient);
+    }
+    .aurora-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .aurora-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+    }
+    .aurora-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    .aurora-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Card Grid (Container Queries) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .job-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      height: 100%;
+    }
+    .job-name {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Role-Based Governance Explorer */
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .role-tab-card {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .role-tab-card:hover {
+      background: var(--surface-container-high);
+    }
+    .role-tab-card[aria-pressed="true"] {
+      background: var(--panel-gradient);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .role-tab-card.role-gold[aria-pressed="true"] {
+      background: var(--panel-gradient-gold);
+      box-shadow: inset 0 0 0 1px var(--data-3);
+    }
+    .role-detail-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .access-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .access-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      font-size: 0.9375rem;
+    }
+    .access-allow { color: var(--tertiary); flex-shrink: 0; margin-top: 2px; }
+    .access-deny { color: var(--error); flex-shrink: 0; margin-top: 2px; }
+
+    /* Pilot / Onboarding Two-Step Wizard */
+    .pilot-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .wizard-steps-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .wizard-step-pill {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .wizard-step-pill.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--cyan-tint);
+    }
+    .wizard-step-pill.done {
+      border-color: var(--sage-border);
+      color: var(--tertiary);
+      background: var(--sage-tint);
+    }
+    .wizard-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .inline-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .inline-feedback.visible {
+      display: block;
+    }
+    .inline-feedback.error {
+      background: var(--error-tint);
+      border: 1px solid var(--error-border);
+      color: var(--error);
+    }
+    .inline-feedback.success {
+      background: var(--sage-tint);
+      border: 1px solid var(--sage-border);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      background: var(--surface-container-low);
+      padding: var(--space-2xl) var(--space-lg);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+    .footer-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-sm) 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .footer-link {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+    }
+    .footer-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.will-reveal {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-section,
+      .tab-panel.active,
+      .role-detail-panel,
+      .pilot-grid,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      .role-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-2xl);
+        padding: 0 var(--space-md) var(--space-2xl);
+      }
+      .hero-pillars,
+      .telemetry-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-inner {
+        padding: var(--space-md);
+      }
+      .nav-links {
+        gap: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark">
+        <i data-lucide="shield-check" aria-hidden="true" width="22" height="22"></i>
+        <span>CarrierShield AI</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#features" class="nav-link">Core Tools</a>
+        <a href="#workflow" class="nav-link">Simulation &amp; Live API</a>
+        <a href="#governance" class="nav-link">Governance &amp; Roles</a>
+        <a href="#pilot" class="nav-link">Brokerage Pilot</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#pilot" class="btn btn-primary btn-sm">Start Brokerage Pilot</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-grid">
+    <!-- HERO SECTION -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <h1 id="hero-heading" class="hero-title">Stop freight fraud before a load ever moves.</h1>
+        <p class="hero-lede">
+          CarrierShield AI gives freight brokerages a multi-tenant operations desk with three connected tools: instant FMCSA carrier vetting, AI-drafted shipper quote confirmations with mandatory human sign-off, and automated SMS driver check-calls that escalate on missed pings.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#features" class="btn btn-primary">Explore Interactive Workbench</a>
+          <a href="#pilot" class="btn btn-secondary">Preview 2-Step Onboarding</a>
+        </div>
+        <div class="hero-pillars">
+          <div class="pillar-item">
+            <span class="data-label">01 / Carrier Vetting</span>
+            <span class="pillar-title">Composite Risk Engine</span>
+            <span class="pillar-desc">LOW to CRITICAL scoring from authority age, OOS%, crash rate, and COI minimums.</span>
+          </div>
+          <div class="pillar-item">
+            <span class="data-label">02 / Quote Inbox</span>
+            <span class="pillar-title">Human-Reviewed AI Drafts</span>
+            <span class="pillar-desc">Extracts lanes, equipment, and weight; never auto-sends without dispatcher approval.</span>
+          </div>
+          <div class="pillar-item">
+            <span class="data-label">03 / Load Tracking</span>
+            <span class="pillar-title">4-Hour SMS Check-Calls</span>
+            <span class="pillar-desc">Two-way Twilio driver logs with red escalation after two consecutive missed replies.</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel hero-telemetry" aria-label="Default brokerage compliance baseline">
+        <div class="telemetry-header">
+          <div>
+            <span class="data-label">Brokerage Compliance Baseline</span>
+            <h2 style="font-size: 1.125rem; margin-top: 2px;">Provisioned on Signup</h2>
+          </div>
+          <span class="status-chip chip-cyan">RLS Isolated</span>
+        </div>
+        <div class="telemetry-grid">
+          <div class="metric-tile">
+            <span class="data-label">Min Auto Liability</span>
+            <span class="metric-value">$1,000,000</span>
+            <span class="metric-delta">Configurable per tenant</span>
+          </div>
+          <div class="metric-tile">
+            <span class="data-label">Min Cargo Coverage</span>
+            <span class="metric-value">$100,000</span>
+            <span class="metric-delta">Verified via FMCSA / COI</span>
+          </div>
+          <div class="metric-tile">
+            <span class="data-label">MC Flag Window</span>
+            <span class="metric-value">90 Days</span>
+            <span class="metric-delta metric-delta-cyan">Auto-block fresh authority</span>
+          </div>
+          <div class="metric-tile">
+            <span class="data-label">Check-Call Cadence</span>
+            <span class="metric-value">Every 4 hrs</span>
+            <span class="metric-delta" style="color: var(--error);">Escalates on 2 misses</span>
+          </div>
+        </div>
+        <div class="well">
+          <span class="data-label">Dual-Mode Architecture</span>
+          <p style="font-size: 0.875rem; margin-top: 4px;">
+            Runs out of the box in <strong>Simulation Mode</strong> with 4 vetted carriers, 4 quote requests, and 4 active loads—then switches to live FMCSA SAFER, OpenAI, Twilio, and Resend as soon as server-side keys are added.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- INTERACTIVE TABBED FEATURE SHOWCASE -->
+    <section id="features" class="section-block reveal-section" aria-labelledby="features-heading">
+      <div class="section-header">
+        <span class="data-label">Interactive Product Workbench</span>
+        <h2 id="features-heading" class="section-title">Three connected tools on one dispatcher desk.</h2>
+        <p class="section-subtitle">
+          Switch between Carrier Vetting, AI Quote Inbox, and Load Tracking below to test the compliance rules engine, parse a COI, review a drafted rate confirmation, and trigger driver SMS escalations.
+        </p>
+      </div>
+
+      <div class="workbench-tabs" role="tablist" aria-label="CarrierShield AI core tools">
+        <button id="tab-btn-vetting" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-vetting" onclick="switchToolTab('vetting')">
+          <i data-lucide="shield-alert" aria-hidden="true" width="18" height="18"></i>
+          <span>1. Carrier Vetting &amp; Fraud Shield</span>
+        </button>
+        <button id="tab-btn-quotes" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-quotes" onclick="switchToolTab('quotes')">
+          <i data-lucide="mail-check" aria-hidden="true" width="18" height="18"></i>
+          <span>2. AI Quote Inbox</span>
+        </button>
+        <button id="tab-btn-tracking" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-tracking" onclick="switchToolTab('tracking')">
+          <i data-lucide="message-square-warning" aria-hidden="true" width="18" height="18"></i>
+          <span>3. Load Tracking &amp; SMS Check-Calls</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: CARRIER VETTING -->
+      <div id="panel-vetting" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-vetting">
+        <div class="feature-brief">
+          <div>
+            <span class="data-label">FMCSA SAFER + Custom Rules Engine</span>
+            <h3 style="font-size: 1.5rem; margin-top: 4px;">Catch double-brokering and shell authorities in seconds.</h3>
+          </div>
+          <p>
+            Look up any carrier by MC or DOT number—or upload a CSV roster for bulk screening—to compute a composite risk score from authority age, safety rating, out-of-service percentages, crash history, and insurance coverage.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <i data-lucide="check-circle-2" class="feature-icon" aria-hidden="true" width="18" height="18"></i>
+              <span><strong>Composite Risk Tiers:</strong> Instant <code>LOW</code>, <code>MEDIUM</code>, <code>HIGH</code>, or <code>CRITICAL</code> verdicts aligned with your brokerage minimums.</span>
+            </li>
+            <li>
+              <i data-lucide="check-circle-2" class="feature-icon" aria-hidden="true" width="18" height="18"></i>
+              <span><strong>Brand-New Authority Auto-Block:</strong> Automatically flags or blocks carriers inside your MC registration window (default 90 days).</span>
+            </li>
+            <li>
+              <i data-lucide="check-circle-2" class="feature-icon" aria-hidden="true" width="18" height="18"></i>
+              <span><strong>Drag-and-Drop COI Parsing:</strong> Drop a Certificate of Insurance PDF to extract policy limits and expiration dates via OpenAI.</span>
+            </li>
+            <li>
+              <i data-lucide="check-circle-2" class="feature-icon" aria-hidden="true" width="18" height="18"></i>
+              <span><strong>Bulk CSV Vetting:</strong> Screen an entire carrier onboarding list in one batch run.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel workbench-app">
+          <div class="workbench-bar">
+            <span class="data-label">Live Vetting Rules Sandbox</span>
+            <span class="status-chip chip-cyan">Simulation Mode Active</span>
+          </div>
+
+          <!-- Carrier Preset Selector -->
+          <div>
+            <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Select Demo Carrier (MC / DOT)</span>
+            <div class="selector-grid" id="carrier-selector-grid"></div>
+          </div>
+
+          <!-- Brokerage Compliance Rules Controls -->
+          <div class="controls-row">
+            <div class="field-group">
+              <label for="rule-mc-window" class="field-label">MC Flag Window (Days)</label>
+              <select id="rule-mc-window" class="select-control" onchange="recomputeVetting()">
+                <option value="30">30 Days</option>
+                <option value="90" selected>90 Days (Default)</option>
+                <option value="180">180 Days</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="rule-min-auto" class="field-label">Min Auto Liability</label>
+              <select id="rule-min-auto" class="select-control" onchange="recomputeVetting()">
+                <option value="750000">$750,000</option>
+                <option value="1000000" selected>$1,000,000 (Default)</option>
+                <option value="2000000">$2,000,000</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="rule-min-cargo" class="field-label">Min Cargo Coverage</label>
+              <select id="rule-min-cargo" class="select-control" onchange="recomputeVetting()">
+                <option value="100000" selected>$100,000 (Default)</option>
+                <option value="250000">$250,000</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <span style="font-weight: 600; font-size: 0.9375rem; display: block;">Auto-block brand-new authority</span>
+              <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">Marks authorities under 30 days CRITICAL / BLOCKED immediately.</span>
+            </div>
+            <button id="toggle-autoblock" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Auto-block brand-new authority" onclick="toggleAutoBlock()">
+              <span class="switch-thumb"></span>
+            </button>
+          </div>
+
+          <!-- Computed Risk Output -->
+          <div id="vetting-result-card" class="vetting-result" aria-live="polite"></div>
+
+          <!-- Drag and Drop COI Parser -->
+          <div id="coi-dropzone" class="coi-dropzone" ondragover="handleCoiDragOver(event)" ondragleave="handleCoiDragLeave(event)" ondrop="handleCoiDrop(event)">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <div>
+                <span class="data-label">COI PDF Extractor</span>
+                <p style="font-size: 0.875rem; margin-top: 2px;">Drag a PDF file here or run a sample COI certificate parse against your active rules.</p>
+              </div>
+              <div class="coi-actions">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="parseSampleCoi('compliant')">Parse Valid COI</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="parseSampleCoi('underinsured')">Parse Under-Insured COI</button>
+              </div>
+            </div>
+            <div id="coi-output" class="well" style="display: none; font-size: 0.875rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: AI QUOTE INBOX -->
+      <div id="panel-quotes" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-quotes">
+        <div class="feature-brief">
+          <div>
+            <span class="data-label">parse-quote + Resend Dispatch</span>
+            <h3 style="font-size: 1.5rem; margin-top: 4px;">Turn unstructured shipper emails into ready-to-send quotes.</h3>
+          </div>
+          <p>
+            Incoming shipper quote requests are parsed automatically for origin, destination, equipment, weight, commodity, and dates. The engine calculates a suggested lane rate and drafts a reply—while keeping every outbound email gated behind human approval.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <i data-lucide="check-circle-2" class="feature-icon" aria-hidden="true" width="18" height="18"></i>
+              <span><strong>Zero Manual Re-Keying:</strong> Extracts structured freight specs from messy email threads into clean dispatch cards.</span>
+            </li>
+            <li>
+              <i data-lucide="check-circle-2" class="feature-icon" aria-hidden="true" width="18" height="18"></i>
+              <span><strong>Human-in-the-Loop Guarantee:</strong> No rate confirmation is ever auto-sent; dispatchers edit, approve, or reject with one click.</span>
+            </li>
+            <li>
+              <i data-lucide="check-circle-2" class="feature-icon" aria-hidden="true" width="18" height="18"></i>
+              <span><strong>Domain-Verified Delivery:</strong> Approved replies dispatch via Resend from your brokerage domain or log cleanly in simulation mode.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel workbench-app">
+          <div class="workbench-bar">
+            <span class="data-label">Shipper Quote Inbox (4 Pending Samples)</span>
+            <span id="quote-status-pill" class="status-chip chip-medium">Pending Review</span>
+          </div>
+
+          <div class="selector-grid" id="quote-selector-grid"></div>
+
+          <div class="quote-split">
+            <div>
+              <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Incoming Shipper Email</span>
+              <div id="quote-raw-email" class="raw-email-box"></div>
+            </div>
+
+            <div>
+              <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">AI-Extracted Load Fields &amp; Calculated Rate</span>
+              <div id="quote-extracted-grid" class="extracted-grid"></div>
+            </div>
+
+            <div class="field-group">
+              <label for="quote-draft-textarea" class="field-label">AI-Drafted Rate Reply (Editable Before Approval)</label>
+              <textarea id="quote-draft-textarea" class="textarea-control"></textarea>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; justify-content: space-between;">
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+                <button type="button" class="btn btn-primary btn-sm" onclick="decideQuote('approved')">
+                  <i data-lucide="send" aria-hidden="true" width="16" height="16"></i>
+                  <span>Approve &amp; Send Quote</span>
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="decideQuote('rejected')">
+                  <i data-lucide="x-circle" aria-hidden="true" width="16" height="16"></i>
+                  <span>Reject Quote</span>
+                </button>
+              </div>
+              <span id="quote-action-note" class="mono-value" style="font-size: 0.8125rem; color: var(--on-surface-variant);">Human sign-off required before sending</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: LOAD TRACKING & SMS CHECK-CALLS -->
+      <div id="panel-tracking" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-tracking">
+        <div class="feature-brief">
+          <div>
+            <span class="data-label">check-call-cron + twilio-webhook</span>
+            <h3 style="font-size: 1.5rem; margin-top: 4px;">Automated SMS check-calls that surface silent drivers fast.</h3>
+          </div>
+          <p>
+            Eliminate dispatch phone tag. CarrierShield AI pings drivers by SMS on your brokerage interval (default 4 hours) and logs replies in a live chat timeline. Two consecutive missed check-calls automatically escalate the load across every attention list.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <i data-lucide="check-circle-2" class="feature-icon" aria-hidden="true" width="18" height="18"></i>
+              <span><strong>Scheduled Cron Pings:</strong> The <code>check-call-cron</code> edge job triggers outbound driver SMS checks without manual reminders.</span>
+            </li>
+            <li>
+              <i data-lucide="check-circle-2" class="feature-icon" aria-hidden="true" width="18" height="18"></i>
+              <span><strong>Two-Way Chat Log:</strong> Driver text replies arrive via <code>twilio-webhook</code> directly onto the active load card.</span>
+            </li>
+            <li>
+              <i data-lucide="check-circle-2" class="feature-icon" aria-hidden="true" width="18" height="18"></i>
+              <span><strong>Red Escalation Alerts:</strong> Missing 2 consecutive check-calls highlights the load in red on Dispatcher, Brokerage Admin, and Platform views.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel workbench-app">
+          <div class="workbench-bar">
+            <span class="data-label">Active Load Tracking Board</span>
+            <span id="escalated-counter-chip" class="status-chip chip-critical">1 Escalated Load</span>
+          </div>
+
+          <div class="selector-grid" id="load-selector-grid"></div>
+
+          <div id="load-detail-header" class="well" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);"></div>
+
+          <div>
+            <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Driver SMS Check-Call Timeline</span>
+            <div id="sms-thread" class="sms-thread" aria-live="polite"></div>
+          </div>
+
+          <div class="sms-reply-row">
+            <div class="field-group">
+              <label for="driver-reply-input" class="field-label">Simulate Driver SMS Reply</label>
+              <input id="driver-reply-input" type="text" class="input-control" value="Cleared I-80 scales, 140 miles out. ETA 16:45.">
+            </div>
+            <button type="button" class="btn btn-sage btn-sm" onclick="simulateDriverReply()">Log Driver Reply</button>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; justify-content: space-between; padding-top: var(--space-xs); border-top: var(--hairline);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="triggerMissedPing()">
+              <i data-lucide="bell-ring" aria-hidden="true" width="16" height="16"></i>
+              <span>Simulate 4h Check-Call Miss (+1 Missed)</span>
+            </button>
+            <span class="mono-value" style="font-size: 0.8125rem; color: var(--on-surface-variant);">2 consecutive misses = red escalation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE WORKFLOW & SIMULATION-TO-LIVE ARCHITECTURE -->
+    <section id="workflow" class="section-block reveal-section" aria-labelledby="workflow-heading">
+      <div class="section-header">
+        <span class="data-label">Simulation Mode vs. Live Production</span>
+        <h2 id="workflow-heading" class="section-title">Works out of the box, switches to live APIs with zero code changes.</h2>
+        <p class="section-subtitle">
+          Every brokerage can evaluate the complete workflow immediately using deterministic simulation data. When platform-level or per-tenant API keys are injected server-side, the exact same interface shifts to live external providers.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="aurora-table">
+          <thead>
+            <tr>
+              <th>Platform Capability</th>
+              <th>Simulation Mode (Default Out-of-the-Box)</th>
+              <th>Live Mode (Server-Side API Keys Configured)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Carrier Vetting</strong></td>
+              <td>Deterministic mock FMCSA profiles across LOW, MEDIUM, HIGH, and CRITICAL tiers</td>
+              <td>Live <span class="mono-value" style="color: var(--primary);">FMCSA SAFER</span> lookup scored against brokerage rules</td>
+            </tr>
+            <tr>
+              <td><strong>COI &amp; Email Parsing</strong></td>
+              <td>Sample extracted insurance limits and structured quote-request fields</td>
+              <td><span class="mono-value" style="color: var(--primary);">OpenAI</span> extracts real COI PDF limits and shipper email lanes</td>
+            </tr>
+            <tr>
+              <td><strong>Quote Confirmation Drafting</strong></td>
+              <td>Template rate response ready for dispatcher review</td>
+              <td>AI-drafted rate confirmations tailored to extracted lane specs</td>
+            </tr>
+            <tr>
+              <td><strong>Driver SMS Check-Calls</strong></td>
+              <td>Logged in-app with simulated missed-call escalation</td>
+              <td>Real two-way SMS pings &amp; webhook replies via <span class="mono-value" style="color: var(--primary);">Twilio</span></td>
+            </tr>
+            <tr>
+              <td><strong>Approved Quote Emails</strong></td>
+              <td>Recorded in the brokerage activity feed after approval</td>
+              <td>Sent directly from your brokerage domain via <span class="mono-value" style="color: var(--primary);">Resend</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <span class="data-label" style="display: block; margin-bottom: var(--space-md);">Six Serverless Deno Edge Functions</span>
+        <div class="card-grid">
+          <div class="card-wrapper">
+            <article class="job-card">
+              <span class="job-name">vet-carrier</span>
+              <p style="font-size: 0.9375rem;">Executes FMCSA SAFER lookup and evaluates authority age, safety rating, OOS%, crash rate, and insurance limits against brokerage rules.</p>
+            </article>
+          </div>
+          <div class="card-wrapper">
+            <article class="job-card">
+              <span class="job-name">parse-quote</span>
+              <p style="font-size: 0.9375rem;">Extracts origin, destination, equipment, weight, commodity, and dates from shipper emails and drafts a human-reviewable quote.</p>
+            </article>
+          </div>
+          <div class="card-wrapper">
+            <article class="job-card">
+              <span class="job-name">send-check-call</span>
+              <p style="font-size: 0.9375rem;">Dispatches outbound SMS location check-calls to the assigned driver and records timestamped delivery metadata on the load.</p>
+            </article>
+          </div>
+          <div class="card-wrapper">
+            <article class="job-card">
+              <span class="job-name">twilio-webhook</span>
+              <p style="font-size: 0.9375rem;">Ingests inbound driver SMS replies in real time, appends them to the load's chat timeline, and clears consecutive-miss counters.</p>
+            </article>
+          </div>
+          <div class="card-wrapper">
+            <article class="job-card">
+              <span class="job-name">check-call-cron</span>
+              <p style="font-size: 0.9375rem;">Scheduled job polling all active loads on their brokerage interval and escalating loads that miss two consecutive driver check-calls.</p>
+            </article>
+          </div>
+          <div class="card-wrapper">
+            <article class="job-card">
+              <span class="job-name">invite-team-member</span>
+              <p style="font-size: 0.9375rem;">Provisions dispatcher or admin accounts with temporary passwords, enforces password resets, revokes sessions, or removes members.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROLE-BASED GOVERNANCE & SECURITY MODEL -->
+    <section id="governance" class="section-block reveal-section" aria-labelledby="governance-heading">
+      <div class="section-header">
+        <span class="data-label">Multi-Tenant Governance &amp; Security</span>
+        <h2 id="governance-heading" class="section-title">Strict three-role isolation enforced at the database layer.</h2>
+        <p class="section-subtitle">
+          PostgreSQL Row-Level Security guarantees that no brokerage can read another tenant's carriers, quotes, or check-call logs. Inspect each role tier below.
+        </p>
+      </div>
+
+      <div class="role-tabs">
+        <button id="role-btn-super" class="role-tab-card role-gold" type="button" aria-pressed="true" onclick="selectRole('super')">
+          <span class="data-label" style="color: var(--data-3);">Tier 01 / Platform Owner</span>
+          <span style="font-family: var(--font-headline); font-size: 1.125rem; font-weight: 600; color: var(--on-surface);">Super Admin</span>
+          <span style="font-size: 0.875rem; color: var(--on-surface-variant);">Manages client brokerages, subscriptions, and server-side API keys.</span>
+        </button>
+        <button id="role-btn-admin" class="role-tab-card" type="button" aria-pressed="false" onclick="selectRole('admin')">
+          <span class="data-label" style="color: var(--primary);">Tier 02 / Paying Client</span>
+          <span style="font-family: var(--font-headline); font-size: 1.125rem; font-weight: 600; color: var(--on-surface);">Brokerage Admin</span>
+          <span style="font-size: 0.875rem; color: var(--on-surface-variant);">Full brokerage workspace: operations, compliance rules, and team invites.</span>
+        </button>
+        <button id="role-btn-dispatcher" class="role-tab-card" type="button" aria-pressed="false" onclick="selectRole('dispatcher')">
+          <span class="data-label" style="color: var(--tertiary);">Tier 03 / Operations Desk</span>
+          <span style="font-family: var(--font-headline); font-size: 1.125rem; font-weight: 600; color: var(--on-surface);">Dispatcher</span>
+          <span style="font-size: 0.875rem; color: var(--on-surface-variant);">Focused work desk for vetting, quotes, and tracking with zero admin clutter.</span>
+        </button>
+      </div>
+
+      <div id="role-detail-panel" class="panel role-detail-panel" aria-live="polite"></div>
+    </section>
+
+    <!-- PILOT ONBOARDING / PRICING & CTA -->
+    <section id="pilot" class="section-block reveal-section" aria-labelledby="pilot-heading">
+      <div class="section-header">
+        <span class="data-label">Atomic Two-Step Brokerage Provisioning</span>
+        <h2 id="pilot-heading" class="section-title">Launch your brokerage workspace in one atomic transaction.</h2>
+        <p class="section-subtitle">
+          Test the exact two-step signup wizard used by CarrierShield AI. Creating a brokerage provisions the tenant record, admin profile, and default compliance rules together so an account is never left half-configured.
+        </p>
+      </div>
+
+      <div class="pilot-grid">
+        <!-- Left: Deployment Tiers -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <article class="panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="data-label">Sandbox Pilot</span>
+              <span class="status-chip chip-low">Out-of-the-Box</span>
+            </div>
+            <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">Simulation Mode Workspace</h3>
+            <p style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+              Full access to all 3 operational tools, executive dashboard, custom compliance rules, and team invites preloaded with realistic carriers, quotes, and escalated loads.
+            </p>
+          </article>
+
+          <article class="panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="data-label">Production Brokerage</span>
+              <span class="status-chip chip-cyan">Live Integrations</span>
+            </div>
+            <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">Connected FMCSA, OpenAI, Twilio &amp; Resend</h3>
+            <p style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+              Platform-wide or per-tenant server-side keys activate real SAFER lookups, live COI PDF parsing, two-way driver SMS webhooks, and domain-verified rate confirmation emails.
+            </p>
+          </article>
+
+          <article class="panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="data-label">SaaS Operator</span>
+              <span class="status-chip chip-medium">Multi-Tenant Control</span>
+            </div>
+            <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">Super Admin Platform Fleet</h3>
+            <p style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+              Manage multiple paying brokerages, inspect aggregate vetting and quote volume, inject per-tenant demo API keys, and toggle subscription access in real time.
+            </p>
+          </article>
+        </div>
+
+        <!-- Right: Interactive Two-Step Signup Wizard -->
+        <div class="panel">
+          <div class="workbench-bar">
+            <span class="data-label">Two-Step Brokerage Signup Preview</span>
+            <span class="mono-value" style="font-size: 0.8125rem; color: var(--primary);">Atomic DB Provisioning</span>
+          </div>
+
+          <div class="wizard-steps-bar" style="margin-top: var(--space-md);">
+            <div id="pill-step-1" class="wizard-step-pill active">
+              <span>01</span>
+              <span>Your Credentials</span>
+            </div>
+            <div id="pill-step-2" class="wizard-step-pill">
+              <span>02</span>
+              <span>Company Details</span>
+            </div>
+          </div>
+
+          <form id="pilot-wizard-form" class="wizard-form" onsubmit="submitPilotWizard(event)" novalidate>
+            <div id="wizard-step-1" style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div class="field-group">
+                <label for="pilot-fullname" class="field-label">Full Name (Required)</label>
+                <input id="pilot-fullname" type="text" class="input-control" value="Jordan Vance" required>
+              </div>
+              <div class="field-group">
+                <label for="pilot-email" class="field-label">Work Email (Required)</label>
+                <input id="pilot-email" type="email" class="input-control" value="jordan@apexfreightbrokerage.example" required>
+              </div>
+              <div class="field-group">
+                <label for="pilot-password" class="field-label">Password (Minimum 8 Characters)</label>
+                <input id="pilot-password" type="password" class="input-control" value="ShieldPass2026!" minlength="8" required>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="advanceWizardStep()">Continue to Company Details</button>
+            </div>
+
+            <div id="wizard-step-2" style="display: none; flex-direction: column; gap: var(--space-md);">
+              <div class="field-group">
+                <label for="pilot-company" class="field-label">Brokerage Name (Required)</label>
+                <input id="pilot-company" type="text" class="input-control" value="Apex Freight Brokerage LLC" required>
+              </div>
+              <div class="controls-row">
+                <div class="field-group">
+                  <label for="pilot-mc" class="field-label">MC Number (Optional)</label>
+                  <input id="pilot-mc" type="text" class="input-control" value="MC-904821">
+                </div>
+                <div class="field-group">
+                  <label for="pilot-dot" class="field-label">DOT Number (Optional)</label>
+                  <input id="pilot-dot" type="text" class="input-control" value="3849102">
+                </div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+                <button type="button" class="btn btn-secondary" onclick="backToWizardStep1()">Back</button>
+                <button type="submit" class="btn btn-primary" style="flex: 1;">Provision Brokerage Workspace</button>
+              </div>
+            </div>
+
+            <div id="wizard-feedback" class="inline-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="brand-mark">
+          <i data-lucide="shield-check" aria-hidden="true" width="20" height="20"></i>
+          <span>CarrierShield AI</span>
+        </div>
+        <p style="font-size: 0.875rem; margin-top: var(--space-sm);">
+          Multi-tenant freight fraud prevention, quote inbox automation, and SMS driver tracking built for modern freight brokerages.
+        </p>
+      </div>
+      <div>
+        <span class="data-label">Architecture Stack</span>
+        <ul class="footer-list">
+          <li>React 18 + Vite + TypeScript + Tailwind CSS</li>
+          <li>Supabase PostgreSQL with Role-Based RLS</li>
+          <li>6 Deno Edge Functions (FMCSA, OpenAI, Twilio, Resend)</li>
+        </ul>
+      </div>
+      <div>
+        <span class="data-label">Product Sections</span>
+        <ul class="footer-list">
+          <li><a href="#features" class="footer-link">Interactive Workbench</a></li>
+          <li><a href="#workflow" class="footer-link">Simulation vs. Live Mode</a></li>
+          <li><a href="#governance" class="footer-link">Three-Role Governance</a></li>
+          <li><a href="#pilot" class="footer-link">Two-Step Brokerage Onboarding</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Data grounded in CarrierShield AI specification
+    const demoCarriers = [
+      {
+        id: `c1`,
+        name: `Heartland Express Logistics`,
+        mc: `MC-412890`,
+        dot: `DOT-2284110`,
+        authorityDays: 1420,
+        safetyRating: `Satisfactory`,
+        oosPercent: `4.2%`,
+        crashRate: `0.0%`,
+        autoLiability: 1000000,
+        cargoCoverage: 250000
+      },
+      {
+        id: `c2`,
+        name: `BlueRidge Freight Carriers`,
+        mc: `MC-883412`,
+        dot: `DOT-3619044`,
+        authorityDays: 112,
+        safetyRating: `Conditional`,
+        oosPercent: `14.8%`,
+        crashRate: `1.5%`,
+        autoLiability: 1000000,
+        cargoCoverage: 100000
+      },
+      {
+        id: `c3`,
+        name: `Vanguard Regional Haul`,
+        mc: `MC-947205`,
+        dot: `DOT-3992180`,
+        authorityDays: 62,
+        safetyRating: `None on File`,
+        oosPercent: `18.5%`,
+        crashRate: `2.1%`,
+        autoLiability: 750000,
+        cargoCoverage: 100000
+      },
+      {
+        id: `c4`,
+        name: `Apex Nova Transport LLC`,
+        mc: `MC-998140`,
+        dot: `DOT-4210993`,
+        authorityDays: 14,
+        safetyRating: `Unrated`,
+        oosPercent: `N/A`,
+        crashRate: `N/A`,
+        autoLiability: 0,
+        cargoCoverage: 0
+      }
+    ];
+
+    const demoQuotes = [
+      {
+        id: `q1`,
+        shipper: `Lone Star Beverage Co.`,
+        lane: `Dallas, TX → Chicago, IL`,
+        equipment: `53' Dry Van`,
+        weight: `42,000 lbs`,
+        commodity: `Packaged Beverages`,
+        pickupDate: `Dec 09, 2026`,
+        rate: `$2,480`,
+        status: `pending`,
+        rawEmail: `From: logistics@lonestarbev.example\nSubject: Spot Quote Needed - DAL to ORD (12/09)\n\nHi Dispatch,\nNeed a 53ft dry van picking up in Dallas, TX 75211 on Dec 09 delivering Chicago, IL 60609. 42,000 lbs palletized canned beverages. Please send all-in rate confirmation.`,
+        draftReply: `Hello Lone Star Logistics Team,\n\nWe can cover your Dallas, TX to Chicago, IL 53' Dry Van shipment (42,000 lbs, Packaged Beverages) for an all-in rate of $2,480.00. Pickup confirmed for Dec 09, 2026 with automated 4-hour driver SMS tracking included.\n\nReply to confirm and we will issue the rate confirmation.`
+      },
+      {
+        id: `q2`,
+        shipper: `Peachtree Cold Foods`,
+        lane: `Atlanta, GA → Charlotte, NC`,
+        equipment: `53' Reefer (34°F)`,
+        weight: `38,500 lbs`,
+        commodity: `Chilled Poultry`,
+        pickupDate: `Dec 08, 2026`,
+        rate: `$1,190`,
+        status: `pending`,
+        rawEmail: `From: ops@peachtreecold.example\nSubject: Reefer Lane Quote ATL -> CLT\n\nLooking for 53' reefer continuous 34F from Atlanta GA to Charlotte NC tomorrow morning. Weight is 38,500 lbs chilled poultry. Need vetted carrier only.`,
+        draftReply: `Hi Peachtree Cold Ops,\n\nOur all-in rate for Atlanta, GA to Charlotte, NC on a 53' Reefer (34°F continuous, 38,500 lbs) is $1,190.00. Carrier will be FMCSA-vetted prior to tender with continuous SMS check-calls.`
+      },
+      {
+        id: `q3`,
+        shipper: `Pacific Metals Supply`,
+        lane: `Los Angeles, CA → Phoenix, AZ`,
+        equipment: `48' Flatbed`,
+        weight: `44,000 lbs`,
+        commodity: `Steel Coils (Tarped)`,
+        pickupDate: `Dec 10, 2026`,
+        rate: `$1,540`,
+        status: `pending`,
+        rawEmail: `From: shipping@pacificmetals.example\nSubject: Flatbed w/ Tarps LA to PHX\n\nPlease quote 44,000 lbs tarped steel coils from Los Angeles, CA to Phoenix, AZ loading Dec 10. Must carry minimum $100K cargo.`,
+        draftReply: `Hello Pacific Metals Shipping,\n\nWe can move your 44,000 lbs tarped steel coils from Los Angeles, CA to Phoenix, AZ on Dec 10 via 48' Flatbed for $1,540.00 all-in. All assigned carriers meet $1M auto and $100K cargo minimums.`
+      },
+      {
+        id: `q4`,
+        shipper: `Buckeye Electronics`,
+        lane: `Columbus, OH → Newark, NJ`,
+        equipment: `53' Dry Van (High Value)`,
+        weight: `36,000 lbs`,
+        commodity: `Consumer Electronics`,
+        pickupDate: `Dec 11, 2026`,
+        rate: `$1,920`,
+        status: `pending`,
+        rawEmail: `From: freight@buckeyeelec.example\nSubject: Quote Request CMH to EWR Dec 11\n\nNeed quote for 53' dry van, 36,000 lbs consumer electronics from Columbus OH to Newark NJ. Strict anti-fraud carrier vetting required.`,
+        draftReply: `Hi Buckeye Freight Team,\n\nRate for Columbus, OH to Newark, NJ (53' Dry Van, 36,000 lbs Consumer Electronics, Dec 11 pickup) is $1,920.00 all-in. Carrier will pass our composite authority-age and COI verification prior to dispatch.`
+      }
+    ];
+
+    const demoLoads = [
+      {
+        id: `LD-4091`,
+        lane: `Atlanta, GA → Charlotte, NC`,
+        driver: `M. Alvarez`,
+        carrier: `BlueRidge Freight`,
+        missedPings: 2,
+        messages: [
+          { type: `outbound`, text: `CarrierShield Check-Call: Load #LD-4091 (ATL → CLT). Reply with current city and ETA.`, time: `08:00` },
+          { type: `inbound`, text: `Departed Atlanta yard, I-85 N mile 118. ETA 14:30.`, time: `08:11` },
+          { type: `outbound`, text: `CarrierShield Check-Call (4h): Confirm status and ETA for Load #LD-4091.`, time: `12:00` },
+          { type: `missed`, text: `Missed check-call #1 — no SMS reply within window.`, time: `12:45` },
+          { type: `outbound`, text: `CarrierShield Check-Call (Follow-up): Urgent status check for Load #LD-4091.`, time: `16:00` },
+          { type: `missed`, text: `Missed check-call #2 — ESCALATED (2 consecutive missed pings).`, time: `16:30` }
+        ]
+      },
+      {
+        id: `LD-4082`,
+        lane: `Dallas, TX → Chicago, IL`,
+        driver: `T. Jenkins`,
+        carrier: `Heartland Express`,
+        missedPings: 0,
+        messages: [
+          { type: `outbound`, text: `CarrierShield Check-Call: Load #LD-4082 (DAL → ORD). Reply with current location.`, time: `10:00` },
+          { type: `inbound`, text: `Passing Tulsa, OK on I-44 E. Running on schedule for 07:00 dock.`, time: `10:09` }
+        ]
+      },
+      {
+        id: `LD-4104`,
+        lane: `Los Angeles, CA → Phoenix, AZ`,
+        driver: `R. Chen`,
+        carrier: `Vanguard Regional`,
+        missedPings: 0,
+        messages: [
+          { type: `outbound`, text: `CarrierShield Check-Call: Load #LD-4104 (LAX → PHX). Reply with status.`, time: `13:00` },
+          { type: `inbound`, text: `Cleared Indio I-10 E, no delays. ETA Phoenix 18:15.`, time: `13:14` }
+        ]
+      },
+      {
+        id: `LD-4110`,
+        lane: `Columbus, OH → Newark, NJ`,
+        driver: `D. Kowalski`,
+        carrier: `Heartland Express`,
+        missedPings: 1,
+        messages: [
+          { type: `outbound`, text: `CarrierShield Check-Call: Load #LD-4110 (CMH → EWR). Please confirm pickup departure.`, time: `14:00` },
+          { type: `missed`, text: `Missed check-call #1 — awaiting next 4-hour ping.`, time: `14:45` }
+        ]
+      }
+    ];
+
+    const roleProfiles = {
+      super: {
+        badge: `Platform Operations Only`,
+        badgeClass: `chip-medium`,
+        title: `Super Admin — SaaS Platform Owner`,
+        summary: `Operates the multi-tenant SaaS fleet without attaching to any single brokerage. Controls billing state, tenant integrations, and platform health while freight operations pages remain strictly blocked.`,
+        capabilities: [
+          { allow: true, text: `Platform Dashboard: tenant count, subscription statuses, user counts by role, aggregate vettings & quotes, and cross-tenant attention flags.` },
+          { allow: true, text: `Admin Panel: Gold "Platform System Owners" block plus per-brokerage cards with live usage metrics and role assignment dropdowns.` },
+          { allow: true, text: `Per-Tenant Controls: "Inject Demo API Keys" to switch a specific brokerage to live mode, plus Suspend/Activate subscription toggle.` },
+          { allow: true, text: `Platform Settings: manages default server-side API credentials used across brokerages.` },
+          { allow: false, text: `Blocked from Freight Operations: Carrier Vetting, Quote Inbox, and Load Tracking pages refuse Super Admin access even via direct URL.` }
+        ],
+        guardrailTitle: `Server-Side Secret & Role Enforcement`,
+        guardrails: [
+          `Integration keys stay server-side only; browsers never receive raw OpenAI, Twilio, or Resend credentials.`,
+          `Only Super Admins can alter brokerage subscription status or promote another Super Admin.`,
+          `Cross-tenant oversight is read-only for operational alerts without leaking credentials.`
+        ]
+      },
+      admin: {
+        badge: `Tenant-Scoped Control`,
+        badgeClass: `chip-cyan`,
+        title: `Brokerage Admin — Paying Client`,
+        summary: `Full operational and administrative authority isolated inside their own brokerage. Configures risk thresholds, invites dispatchers, and monitors live KPIs without touching platform-level API secrets.`,
+        capabilities: [
+          { allow: true, text: `Executive Dashboard: brokerage KPIs, system health, live activity feed, escalated loads, and recently vetted carriers.` },
+          { allow: true, text: `All Three Operational Tools: Carrier Vetting, AI Quote Inbox, and Load Tracking with SMS check-calls.` },
+          { allow: true, text: `Custom Compliance Rules: sets minimum auto liability ($1M default), cargo insurance ($100K default), MC age window (90d), check-call interval, and auto-block toggle.` },
+          { allow: true, text: `Team Management: invites dispatchers or admins by email with generated temporary passwords, revokes active sessions within seconds, or removes members.` },
+          { allow: false, text: `No API Credentials Manager: platform-level integration keys remain hidden server-side.` }
+        ],
+        guardrailTitle: `Brokerage Isolation & Onboarding`,
+        guardrails: [
+          `PostgreSQL Row-Level Security blocks any query from reading another brokerage's carriers, quotes, or loads.`,
+          `Session revocation kicks out a compromised or departed teammate within seconds.`,
+          `Minimum 8-character password policy enforced on signup and reset.`
+        ]
+      },
+      dispatcher: {
+        badge: `Focused Operations Desk`,
+        badgeClass: `chip-low`,
+        title: `Dispatcher — Working Employee`,
+        summary: `Lands straight on the three freight execution tools with zero administrative clutter. Required to replace their temporary invite password before accessing any load or carrier data.`,
+        capabilities: [
+          { allow: true, text: `Carrier Vetting: runs MC/DOT lookups, bulk CSV screens, and drag-and-drop COI PDF parses under brokerage rules.` },
+          { allow: true, text: `Quote Inbox: reviews AI-extracted shipper emails, edits rate drafts, and approves or rejects quotes with one click.` },
+          { allow: true, text: `Load Tracking: monitors active loads, inspects two-way Twilio SMS driver logs, and resolves red missed-call escalations.` },
+          { allow: true, text: `Mandatory First-Login Security: temporary password triggers a mandatory "Set Your New Password" screen before entering the desk.` },
+          { allow: false, text: `No Settings or Admin Panel: compliance thresholds, billing, and team management are strictly restricted.` }
+        ],
+        guardrailTitle: `Zero-Distraction Execution`,
+        guardrails: [
+          `Route guards block Settings and Admin Panel pages at both component and database policy layers.`,
+          `No quote email can be dispatched without explicit human button approval.`,
+          `Escalated loads surface immediately on the dispatcher's tracking board.`
+        ]
+      }
+    };
+
+    // State
+    let selectedCarrierId = `c1`;
+    let autoBlockBrandNew = true;
+    let selectedQuoteId = `q1`;
+    let selectedLoadId = `LD-4091`;
+
+    // Tab switcher inside Feature Workbench
+    function switchToolTab(tabName) {
+      const tabs = [`vetting`, `quotes`, `tracking`];
+      tabs.forEach(function (t) {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        const isTarget = t === tabName;
+        if (btn) btn.setAttribute(`aria-selected`, isTarget ? `true` : `false`);
+        if (panel) {
+          if (isTarget) {
+            panel.classList.add(`active`);
+          } else {
+            panel.classList.remove(`active`);
+          }
+        }
+      });
+    }
+
+    // Carrier Vetting Logic
+    function formatCurrency(num) {
+      if (!num || num === 0) return `$0 (None on File)`;
+      return `$` + Number(num).toLocaleString(`en-US`);
+    }
+
+    function computeCarrierRisk(carrier) {
+      const mcWindowEl = document.getElementById(`rule-mc-window`);
+      const minAutoEl = document.getElementById(`rule-min-auto`);
+      const minCargoEl = document.getElementById(`rule-min-cargo`);
+
+      const mcWindow = mcWindowEl ? parseInt(mcWindowEl.value, 10) : 90;
+      const minAuto = minAutoEl ? parseInt(minAutoEl.value, 10) : 1000000;
+      const minCargo = minCargoEl ? parseInt(minCargoEl.value, 10) : 100000;
+
+      const reasons = [];
+      let level = `LOW`;
+      let blocked = false;
+
+      if (carrier.authorityDays < 30 && autoBlockBrandNew) {
+        level = `CRITICAL`;
+        blocked = true;
+        reasons.push(`Authority age (${carrier.authorityDays} days) triggered brand-new authority auto-block.`);
+      } else if (carrier.authorityDays < 30 && !autoBlockBrandNew) {
+        level = `HIGH`;
+        reasons.push(`Authority age (${carrier.authorityDays} days) is under 30 days (auto-block disabled).`);
+      } else if (carrier.authorityDays < mcWindow) {
+        level = `HIGH`;
+        reasons.push(`Authority age (${carrier.authorityDays} days) is inside the ${mcWindow}-day MC flag window.`);
+      }
+
+      if (carrier.autoLiability < minAuto) {
+        if (level !== `CRITICAL`) level = carrier.autoLiability === 0 ? `CRITICAL` : `HIGH`;
+        reasons.push(`Auto liability (${formatCurrency(carrier.autoLiability)}) is below ${formatCurrency(minAuto)} minimum.`);
+      }
+
+      if (carrier.cargoCoverage < minCargo) {
+        if (level !== `CRITICAL`) level = carrier.cargoCoverage === 0 ? `CRITICAL` : `HIGH`;
+        reasons.push(`Cargo coverage (${formatCurrency(carrier.cargoCoverage)}) is below ${formatCurrency(minCargo)} minimum.`);
+      }
+
+      if (carrier.safetyRating === `Conditional` && level === `LOW`) {
+        level = `MEDIUM`;
+        reasons.push(`FMCSA safety rating is Conditional; review inspection history before tender.`);
+      }
+
+      if (reasons.length === 0) {
+        reasons.push(`Authority age (${carrier.authorityDays} days) and insurance limits satisfy all brokerage compliance rules.`);
+      }
+
+      return { level, blocked, reasons };
+    }
+
+    function renderCarrierSelectors() {
+      const grid = document.getElementById(`carrier-selector-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = demoCarriers.map(function (c) {
+        const res = computeCarrierRisk(c);
+        const isSel = c.id === selectedCarrierId;
+        const chipClass = res.level === `LOW` ? `chip-low`
+          : res.level === `MEDIUM` ? `chip-medium`
+          : res.level === `HIGH` ? `chip-high`
+          : `chip-critical`;
+        return `
+          <button type="button" class="carrier-card-btn ${isSel ? `selected` : ``} ${res.blocked ? `escalated` : ``}" onclick="selectCarrier('${c.id}')">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 4px;">
+              <span class="carrier-meta">${c.mc}</span>
+              <span class="status-chip ${chipClass}">${res.level}${res.blocked ? ` / BLOCKED` : ``}</span>
+            </div>
+            <span class="carrier-name">${c.name}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderVettingResult() {
+      const card = document.getElementById(`vetting-result-card`);
+      if (!card) return;
+      const carrier = demoCarriers.find(function (c) { return c.id === selectedCarrierId; }) || demoCarriers[0];
+      const res = computeCarrierRisk(carrier);
+      const chipClass = res.level === `LOW` ? `chip-low`
+        : res.level === `MEDIUM` ? `chip-medium`
+        : res.level === `HIGH` ? `chip-high`
+        : `chip-critical`;
+
+      if (res.blocked) {
+        card.classList.add(`is-blocked`);
+      } else {
+        card.classList.remove(`is-blocked`);
+      }
+
+      card.innerHTML = `
+        <div class="vetting-top">
+          <div>
+            <span class="data-label">${carrier.mc} · ${carrier.dot}</span>
+            <h4 style="font-size: 1.25rem; margin-top: 2px;">${carrier.name}</h4>
+          </div>
+          <span class="status-chip ${chipClass}">Risk Score: ${res.level}${res.blocked ? ` — AUTO-BLOCKED` : ``}</span>
+        </div>
+        <div class="vetting-factors">
+          <div class="factor-box">
+            <span class="data-label">Authority Age</span>
+            <span class="factor-val">${carrier.authorityDays} days</span>
+          </div>
+          <div class="factor-box">
+            <span class="data-label">Safety Rating</span>
+            <span class="factor-val">${carrier.safetyRating}</span>
+          </div>
+          <div class="factor-box">
+            <span class="data-label">OOS / Crash %</span>
+            <span class="factor-val">${carrier.oosPercent} / ${carrier.crashRate}</span>
+          </div>
+          <div class="factor-box">
+            <span class="data-label">Auto / Cargo</span>
+            <span class="factor-val">${carrier.autoLiability >= 1000000 ? `$1M` : formatCurrency(carrier.autoLiability)} / ${carrier.cargoCoverage >= 100000 ? `$` + (carrier.cargoCoverage / 1000) + `K` : formatCurrency(carrier.cargoCoverage)}</span>
+          </div>
+        </div>
+        <div style="font-size: 0.875rem; color: var(--on-surface);">
+          <strong>Engine Verdict:</strong> ${res.reasons.join(` `)}
+        </div>
+      `;
+    }
+
+    function selectCarrier(id) {
+      selectedCarrierId = id;
+      renderCarrierSelectors();
+      renderVettingResult();
+    }
+
+    function recomputeVetting() {
+      renderCarrierSelectors();
+      renderVettingResult();
+    }
+
+    function toggleAutoBlock() {
+      autoBlockBrandNew = !autoBlockBrandNew;
+      const btn = document.getElementById(`toggle-autoblock`);
+      if (btn) btn.setAttribute(`aria-checked`, autoBlockBrandNew ? `true` : `false`);
+      recomputeVetting();
+    }
+
+    // COI Drag and Drop Simulation
+    function handleCoiDragOver(e) {
+      e.preventDefault();
+      const dz = document.getElementById(`coi-dropzone`);
+      if (dz) dz.classList.add(`drag-over`);
+    }
+
+    function handleCoiDragLeave(e) {
+      e.preventDefault();
+      const dz = document.getElementById(`coi-dropzone`);
+      if (dz) dz.classList.remove(`drag-over`);
+    }
+
+    function handleCoiDrop(e) {
+      e.preventDefault();
+      const dz = document.getElementById(`coi-dropzone`);
+      if (dz) dz.classList.remove(`drag-over`);
+      const files = e.dataTransfer ? e.dataTransfer.files : null;
+      const fileName = files && files.length > 0 ? files[0].name : `Dropped_COI.pdf`;
+      parseSampleCoi(`compliant`, fileName);
+    }
+
+    function parseSampleCoi(mode, customFileName) {
+      const out = document.getElementById(`coi-output`);
+      if (!out) return;
+      const minAutoEl = document.getElementById(`rule-min-auto`);
+      const minCargoEl = document.getElementById(`rule-min-cargo`);
+      const minAuto = minAutoEl ? parseInt(minAutoEl.value, 10) : 1000000;
+      const minCargo = minCargoEl ? parseInt(minCargoEl.value, 10) : 100000;
+
+      const sample = mode === `compliant`
+        ? { file: customFileName || `COI_Heartland_2026.pdf`, policy: `POL-88412-TX`, auto: 1000000, cargo: 250000, exp: `Nov 30, 2027` }
+        : { file: customFileName || `COI_Vanguard_2026.pdf`, policy: `POL-11904-CA`, auto: 750000, cargo: 100000, exp: `Aug 14, 2027` };
+
+      const autoOk = sample.auto >= minAuto;
+      const cargoOk = sample.cargo >= minCargo;
+      const passAll = autoOk && cargoOk;
+
+      out.style.display = `block`;
+      out.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+          <strong class="mono-value">${sample.file} (${sample.policy})</strong>
+          <span class="status-chip ${passAll ? `chip-low` : `chip-critical`}">${passAll ? `PASSES RULES` : `BELOW MINIMUMS`}</span>
+        </div>
+        <div style="color: var(--on-surface-variant);">
+          Extracted Auto Liability: <strong style="color: ${autoOk ? `var(--tertiary)` : `var(--error)`};">${formatCurrency(sample.auto)}</strong> ·
+          Cargo: <strong style="color: ${cargoOk ? `var(--tertiary)` : `var(--error)`};">${formatCurrency(sample.cargo)}</strong> ·
+          Expires: <strong>${sample.exp}</strong>
+        </div>
+      `;
+    }
+
+    // Quote Inbox Logic
+    function renderQuoteSelectors() {
+      const grid = document.getElementById(`quote-selector-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = demoQuotes.map(function (q) {
+        const isSel = q.id === selectedQuoteId;
+        const chipClass = q.status === `approved` ? `chip-low`
+          : q.status === `rejected` ? `chip-critical`
+          : `chip-medium`;
+        const statusLabel = q.status === `approved` ? `Approved`
+          : q.status === `rejected` ? `Rejected`
+          : `Pending`;
+        return `
+          <button type="button" class="carrier-card-btn ${isSel ? `selected` : ``}" onclick="selectQuote('${q.id}')">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 4px;">
+              <span class="carrier-meta">${q.rate}</span>
+              <span class="status-chip ${chipClass}">${statusLabel}</span>
+            </div>
+            <span class="carrier-name">${q.lane}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderQuoteDetail() {
+      const q = demoQuotes.find(function (item) { return item.id === selectedQuoteId; }) || demoQuotes[0];
+      const rawEl = document.getElementById(`quote-raw-email`);
+      const extGrid = document.getElementById(`quote-extracted-grid`);
+      const draftArea = document.getElementById(`quote-draft-textarea`);
+      const pill = document.getElementById(`quote-status-pill`);
+      const note = document.getElementById(`quote-action-note`);
+
+      if (rawEl) rawEl.innerHTML = q.rawEmail.replace(/\n/g, `<br>`);
+      if (extGrid) {
+        extGrid.innerHTML = `
+          <div class="factor-box"><span class="data-label">Shipper</span><span class="factor-val">${q.shipper}</span></div>
+          <div class="factor-box"><span class="data-label">Equipment</span><span class="factor-val">${q.equipment}</span></div>
+          <div class="factor-box"><span class="data-label">Weight</span><span class="factor-val">${q.weight}</span></div>
+          <div class="factor-box"><span class="data-label">Commodity</span><span class="factor-val">${q.commodity}</span></div>
+          <div class="factor-box"><span class="data-label">Pickup Date</span><span class="factor-val">${q.pickupDate}</span></div>
+          <div class="factor-box"><span class="data-label">Calc. Rate</span><span class="factor-val" style="color: var(--primary);">${q.rate}</span></div>
+        `;
+      }
+      if (draftArea) draftArea.value = q.draftReply;
+      if (pill) {
+        pill.className = `status-chip ` + (q.status === `approved` ? `chip-low` : q.status === `rejected` ? `chip-critical` : `chip-medium`);
+        pill.textContent = q.status === `approved` ? `Approved & Logged` : q.status === `rejected` ? `Rejected` : `Pending Review`;
+      }
+      if (note) {
+        note.textContent = q.status === `approved`
+          ? `Approved by dispatcher — logged & queued via Resend`
+          : q.status === `rejected`
+          ? `Quote rejected — no email dispatched`
+          : `Human sign-off required before sending`;
+      }
+    }
+
+    function selectQuote(id) {
+      selectedQuoteId = id;
+      renderQuoteSelectors();
+      renderQuoteDetail();
+    }
+
+    function decideQuote(decision) {
+      const q = demoQuotes.find(function (item) { return item.id === selectedQuoteId; });
+      const draftArea = document.getElementById(`quote-draft-textarea`);
+      if (!q) return;
+      if (draftArea) q.draftReply = draftArea.value;
+      q.status = decision;
+      renderQuoteSelectors();
+      renderQuoteDetail();
+    }
+
+    // Load Tracking & SMS Check-Calls Logic
+    function renderLoadSelectors() {
+      const grid = document.getElementById(`load-selector-grid`);
+      const escChip = document.getElementById(`escalated-counter-chip`);
+      if (!grid) return;
+
+      const escalatedCount = demoLoads.filter(function (l) { return l.missedPings >= 2; }).length;
+      if (escChip) {
+        escChip.className = `status-chip ` + (escalatedCount > 0 ? `chip-critical` : `chip-low`);
+        escChip.textContent = escalatedCount > 0 ? `${escalatedCount} Escalated Load${escalatedCount > 1 ? `s` : ``}` : `All Loads Responsive`;
+      }
+
+      grid.innerHTML = demoLoads.map(function (l) {
+        const isSel = l.id === selectedLoadId;
+        const isEsc = l.missedPings >= 2;
+        const chipClass = isEsc ? `chip-critical` : l.missedPings === 1 ? `chip-medium` : `chip-low`;
+        const statusText = isEsc ? `ESCALATED` : l.missedPings === 1 ? `1 Missed` : `On Track`;
+        return `
+          <button type="button" class="carrier-card-btn ${isSel ? `selected` : ``} ${isEsc ? `escalated` : ``}" onclick="selectLoad('${l.id}')">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 4px;">
+              <span class="carrier-meta">${l.id}</span>
+              <span class="status-chip ${chipClass}">${statusText}</span>
+            </div>
+            <span class="carrier-name">${l.lane}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderLoadThread() {
+      const load = demoLoads.find(function (l) { return l.id === selectedLoadId; }) || demoLoads[0];
+      const headerEl = document.getElementById(`load-detail-header`);
+      const threadEl = document.getElementById(`sms-thread`);
+      const isEsc = load.missedPings >= 2;
+
+      if (headerEl) {
+        headerEl.innerHTML = `
+          <div>
+            <span class="data-label">${load.id} · ${load.carrier}</span>
+            <div style="font-family: var(--font-headline); font-weight: 600; color: var(--on-surface);">${load.lane} · Driver: ${load.driver}</div>
+          </div>
+          <span class="status-chip ${isEsc ? `chip-critical` : load.missedPings === 1 ? `chip-medium` : `chip-low`}">
+            ${isEsc ? `ESCALATED (${load.missedPings} Missed Pings)` : `${load.missedPings} Consecutive Misses`}
+          </span>
+        `;
+      }
+
+      if (threadEl) {
+        threadEl.innerHTML = load.messages.map(function (m) {
+          const cls = m.type === `outbound` ? `sms-outbound` : m.type === `missed` ? `sms-missed` : `sms-inbound`;
+          const sender = m.type === `outbound` ? `check-call-cron` : m.type === `missed` ? `System Escalation Monitor` : `${load.driver} (SMS)`;
+          return `
+            <div class="sms-bubble ${cls}">
+              <span class="sms-meta">${sender} · ${m.time}</span>
+              <span>${m.text}</span>
+            </div>
+          `;
+        }).join(``);
+        threadEl.scrollTop = threadEl.scrollHeight;
+      }
+    }
+
+    function selectLoad(id) {
+      selectedLoadId = id;
+      renderLoadSelectors();
+      renderLoadThread();
+    }
+
+    function triggerMissedPing() {
+      const load = demoLoads.find(function (l) { return l.id === selectedLoadId; });
+      if (!load) return;
+      load.missedPings += 1;
+      load.messages.push({
+        type: `outbound`,
+        text: `CarrierShield Check-Call (4h): Driver status requested for Load #${load.id}.`,
+        time: `Now`
+      });
+      load.messages.push({
+        type: `missed`,
+        text: load.missedPings >= 2
+          ? `Missed check-call #${load.missedPings} — LOAD ESCALATED (${load.missedPings} consecutive misses).`
+          : `Missed check-call #1 — next miss triggers red escalation.`,
+        time: `+30m`
+      });
+      renderLoadSelectors();
+      renderLoadThread();
+    }
+
+    function simulateDriverReply() {
+      const load = demoLoads.find(function (l) { return l.id === selectedLoadId; });
+      const inputEl = document.getElementById(`driver-reply-input`);
+      if (!load || !inputEl) return;
+      const msgText = inputEl.value.trim();
+      if (!msgText) return;
+      load.missedPings = 0;
+      load.messages.push({
+        type: `inbound`,
+        text: msgText,
+        time: `Just now`
+      });
+      renderLoadSelectors();
+      renderLoadThread();
+    }
+
+    // Role-Based Governance Explorer
+    function selectRole(roleKey) {
+      const keys = [`super`, `admin`, `dispatcher`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`role-btn-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, k === roleKey ? `true` : `false`);
+      });
+
+      const data = roleProfiles[roleKey];
+      const panel = document.getElementById(`role-detail-panel`);
+      if (!panel || !data) return;
+
+      const listHtml = data.capabilities.map(function (cap) {
+        const iconName = cap.allow ? `check-circle-2` : `ban`;
+        const iconCls = cap.allow ? `access-allow` : `access-deny`;
+        return `
+          <li class="access-item">
+            <i data-lucide="${iconName}" class="${iconCls}" aria-hidden="true" width="18" height="18"></i>
+            <span>${cap.text}</span>
+          </li>
+        `;
+      }).join(``);
+
+      const guardHtml = data.guardrails.map(function (g) {
+        return `<li style="color: var(--on-surface-variant); font-size: 0.9375rem;">${g}</li>`;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 style="font-size: 1.35rem;">${data.title}</h3>
+            <span class="status-chip ${data.badgeClass}">${data.badge}</span>
+          </div>
+          <p>${data.summary}</p>
+          <ul class="access-list">${listHtml}</ul>
+        </div>
+        <div class="well" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <span class="data-label">Security &amp; Isolation Guarantees</span>
+          <h4 style="font-size: 1.125rem;">${data.guardrailTitle}</h4>
+          <ul style="margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: var(--space-sm);">
+            ${guardHtml}
+          </ul>
+        </div>
+      `;
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // Two-Step Pilot Wizard
+    function showWizardFeedback(type, htmlMessage) {
+      const fb = document.getElementById(`wizard-feedback`);
+      if (!fb) return;
+      fb.className = `inline-feedback visible ${type}`;
+      fb.innerHTML = htmlMessage;
+    }
+
+    function clearWizardFeedback() {
+      const fb = document.getElementById(`wizard-feedback`);
+      if (!fb) return;
+      fb.className = `inline-feedback`;
+      fb.innerHTML = ``;
+    }
+
+    function advanceWizardStep() {
+      const nameEl = document.getElementById(`pilot-fullname`);
+      const emailEl = document.getElementById(`pilot-email`);
+      const passEl = document.getElementById(`pilot-password`);
+      const step1 = document.getElementById(`wizard-step-1`);
+      const step2 = document.getElementById(`wizard-step-2`);
+      const pill1 = document.getElementById(`pill-step-1`);
+      const pill2 = document.getElementById(`pill-step-2`);
+
+      if (!nameEl || !emailEl || !passEl) return;
+      if (!nameEl.value.trim()) {
+        showWizardFeedback(`error`, `<strong>Missing Full Name:</strong> Enter your name to continue to Company Details.`);
+        return;
+      }
+      if (!emailEl.value.includes(`@`)) {
+        showWizardFeedback(`error`, `<strong>Invalid Work Email:</strong> Enter a valid brokerage email address.`);
+        return;
+      }
+      if (passEl.value.length < 8) {
+        showWizardFeedback(`error`, `<strong>Password Too Short:</strong> Passwords require at least 8 characters.`);
+        return;
+      }
+
+      clearWizardFeedback();
+      if (step1) step1.style.display = `none`;
+      if (step2) step2.style.display = `flex`;
+      if (pill1) { pill1.classList.remove(`active`); pill1.classList.add(`done`); }
+      if (pill2) { pill2.classList.add(`active`); }
+    }
+
+    function backToWizardStep1() {
+      const step1 = document.getElementById(`wizard-step-1`);
+      const step2 = document.getElementById(`wizard-step-2`);
+      const pill1 = document.getElementById(`pill-step-1`);
+      const pill2 = document.getElementById(`pill-step-2`);
+
+      clearWizardFeedback();
+      if (step2) step2.style.display = `none`;
+      if (step1) step1.style.display = `flex`;
+      if (pill2) pill2.classList.remove(`active`);
+      if (pill1) { pill1.classList.remove(`done`); pill1.classList.add(`active`); }
+    }
+
+    function submitPilotWizard(e) {
+      e.preventDefault();
+      const companyEl = document.getElementById(`pilot-company`);
+      const mcEl = document.getElementById(`pilot-mc`);
+      const dotEl = document.getElementById(`pilot-dot`);
+      const emailEl = document.getElementById(`pilot-email`);
+      const pill2 = document.getElementById(`pill-step-2`);
+
+      if (!companyEl || !companyEl.value.trim()) {
+        showWizardFeedback(`error`, `<strong>Brokerage Name Required:</strong> Enter your company name to provision the tenant.`);
+        return;
+      }
+
+      const mcText = mcEl && mcEl.value.trim() ? mcEl.value.trim() : `Pending MC`;
+      const dotText = dotEl && dotEl.value.trim() ? dotEl.value.trim() : `Pending DOT`;
+      const adminEmail = emailEl ? emailEl.value.trim() : `admin@brokerage.example`;
+
+      if (pill2) { pill2.classList.remove(`active`); pill2.classList.add(`done`); }
+
+      showWizardFeedback(`success`, `
+        <strong style="color: var(--tertiary);">Atomic Provisioning Simulated for ${companyEl.value.trim()}</strong>
+        <div style="margin-top: 6px; font-size: 0.875rem; color: var(--on-surface-variant);">
+          1. Tenant Record Created (${mcText} / ${dotText}) ·
+          2. Brokerage Admin Profile Bound (${adminEmail}) ·
+          3. Default Compliance Rules Initialized ($1M Auto, $100K Cargo, 90d MC Window, 4h Check-Call).
+        </div>
+      `);
+    }
+
+    // Initialize Page
+    function initPage() {
+      renderCarrierSelectors();
+      renderVettingResult();
+      renderQuoteSelectors();
+      renderQuoteDetail();
+      renderLoadSelectors();
+      renderLoadThread();
+      selectRole(`super`);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      // Progressive scroll reveal
+      const reveals = document.querySelectorAll(`.reveal-section`);
+      if (`IntersectionObserver` in window) {
+        reveals.forEach(function (el) { el.classList.add(`will-reveal`); });
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add(`is-visible`);
+              entry.target.classList.remove(`will-reveal`);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach(function (el) { observer.observe(el); });
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initPage);
+  </script>
+</body>
+</html>
