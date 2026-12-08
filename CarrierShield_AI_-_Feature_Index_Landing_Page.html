@@ -1663,11 +1663,11 @@
             <div id="wizard-step-1" style="display: flex; flex-direction: column; gap: var(--space-md);">
               <div class="field-group">
                 <label for="pilot-fullname" class="field-label">Full Name (Required)</label>
-                <input id="pilot-fullname" type="text" class="input-control" value="Jordan Vance" required>
+                <input id="pilot-fullname" type="text" class="input-control" value="Test User" required>
               </div>
               <div class="field-group">
                 <label for="pilot-email" class="field-label">Work Email (Required)</label>
-                <input id="pilot-email" type="email" class="input-control" value="jordan@apexfreightbrokerage.example" required>
+                <input id="pilot-email" type="email" class="input-control" value="test.user@test-brokerage.example" required>
               </div>
               <div class="field-group">
                 <label for="pilot-password" class="field-label">Password (Minimum 8 Characters)</label>
@@ -1679,16 +1679,16 @@
             <div id="wizard-step-2" style="display: none; flex-direction: column; gap: var(--space-md);">
               <div class="field-group">
                 <label for="pilot-company" class="field-label">Brokerage Name (Required)</label>
-                <input id="pilot-company" type="text" class="input-control" value="Apex Freight Brokerage LLC" required>
+                <input id="pilot-company" type="text" class="input-control" value="Test Brokerage Demo LLC" required>
               </div>
               <div class="controls-row">
                 <div class="field-group">
                   <label for="pilot-mc" class="field-label">MC Number (Optional)</label>
-                  <input id="pilot-mc" type="text" class="input-control" value="MC-904821">
+                  <input id="pilot-mc" type="text" class="input-control" value="TEST-MC-900">
                 </div>
                 <div class="field-group">
                   <label for="pilot-dot" class="field-label">DOT Number (Optional)</label>
-                  <input id="pilot-dot" type="text" class="input-control" value="3849102">
+                  <input id="pilot-dot" type="text" class="input-control" value="TEST-DOT-900">
                 </div>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
@@ -1734,6 +1734,7 @@
         </ul>
       </div>
     </div>
+    <p class="footer-disclaimer" style="max-width: 1200px; margin: var(--space-lg) auto 0; padding-top: var(--space-md); border-top: var(--hairline); font-size: 0.8125rem; color: var(--on-surface-variant);">Disclaimer: CarrierShield AI is a software demonstration platform. All carrier names, MC/USDOT numbers, company names, insurance details, and driver contact info shown in live simulations are 100% fictional test data generated solely for product demonstration. Any resemblance to real operating businesses is purely coincidental.</p>
   </footer>
 
   <script>
@@ -1741,9 +1742,9 @@
     const demoCarriers = [
       {
         id: `c1`,
-        name: `Heartland Express Logistics`,
-        mc: `MC-412890`,
-        dot: `DOT-2284110`,
+        name: `Demo Carrier Alpha Transport`,
+        mc: `TEST-MC-101`,
+        dot: `TEST-DOT-201`,
         authorityDays: 1420,
         safetyRating: `Satisfactory`,
         oosPercent: `4.2%`,
@@ -1753,9 +1754,9 @@
       },
       {
         id: `c2`,
-        name: `BlueRidge Freight Carriers`,
-        mc: `MC-883412`,
-        dot: `DOT-3619044`,
+        name: `Demo Carrier Bravo Freight`,
+        mc: `TEST-MC-102`,
+        dot: `TEST-DOT-202`,
         authorityDays: 112,
         safetyRating: `Conditional`,
         oosPercent: `14.8%`,
@@ -1765,9 +1766,9 @@
       },
       {
         id: `c3`,
-        name: `Vanguard Regional Haul`,
-        mc: `MC-947205`,
-        dot: `DOT-3992180`,
+        name: `Demo Carrier Charlie Haul`,
+        mc: `TEST-MC-103`,
+        dot: `TEST-DOT-203`,
         authorityDays: 62,
         safetyRating: `None on File`,
         oosPercent: `18.5%`,
@@ -1777,9 +1778,9 @@
       },
       {
         id: `c4`,
-        name: `Apex Nova Transport LLC`,
-        mc: `MC-998140`,
-        dot: `DOT-4210993`,
+        name: `Demo Carrier Delta Transport LLC`,
+        mc: `TEST-MC-104`,
+        dot: `TEST-DOT-204`,
         authorityDays: 14,
         safetyRating: `Unrated`,
         oosPercent: `N/A`,
@@ -1792,7 +1793,7 @@
     const demoQuotes = [
       {
         id: `q1`,
-        shipper: `Lone Star Beverage Co.`,
+        shipper: `Sample Shipper One Co.`,
         lane: `Dallas, TX → Chicago, IL`,
         equipment: `53' Dry Van`,
         weight: `42,000 lbs`,
@@ -1800,12 +1801,12 @@
         pickupDate: `Dec 09, 2026`,
         rate: `$2,480`,
         status: `pending`,
-        rawEmail: `From: logistics@lonestarbev.example\nSubject: Spot Quote Needed - DAL to ORD (12/09)\n\nHi Dispatch,\nNeed a 53ft dry van picking up in Dallas, TX 75211 on Dec 09 delivering Chicago, IL 60609. 42,000 lbs palletized canned beverages. Please send all-in rate confirmation.`,
-        draftReply: `Hello Lone Star Logistics Team,\n\nWe can cover your Dallas, TX to Chicago, IL 53' Dry Van shipment (42,000 lbs, Packaged Beverages) for an all-in rate of $2,480.00. Pickup confirmed for Dec 09, 2026 with automated 4-hour driver SMS tracking included.\n\nReply to confirm and we will issue the rate confirmation.`
+        rawEmail: `From: logistics@sample-shipper-1.example\nSubject: Spot Quote Needed - DAL to ORD (12/09)\n\nHi Dispatch,\nNeed a 53ft dry van picking up in Dallas, TX 75211 on Dec 09 delivering Chicago, IL 60609. 42,000 lbs palletized canned beverages. Please send all-in rate confirmation.`,
+        draftReply: `Hello Sample Shipper One Team,\n\nWe can cover your Dallas, TX to Chicago, IL 53' Dry Van shipment (42,000 lbs, Packaged Beverages) for an all-in rate of $2,480.00. Pickup confirmed for Dec 09, 2026 with automated 4-hour driver SMS tracking included.\n\nReply to confirm and we will issue the rate confirmation.`
       },
       {
         id: `q2`,
-        shipper: `Peachtree Cold Foods`,
+        shipper: `Sample Shipper Two Foods`,
         lane: `Atlanta, GA → Charlotte, NC`,
         equipment: `53' Reefer (34°F)`,
         weight: `38,500 lbs`,
@@ -1813,12 +1814,12 @@
         pickupDate: `Dec 08, 2026`,
         rate: `$1,190`,
         status: `pending`,
-        rawEmail: `From: ops@peachtreecold.example\nSubject: Reefer Lane Quote ATL -> CLT\n\nLooking for 53' reefer continuous 34F from Atlanta GA to Charlotte NC tomorrow morning. Weight is 38,500 lbs chilled poultry. Need vetted carrier only.`,
-        draftReply: `Hi Peachtree Cold Ops,\n\nOur all-in rate for Atlanta, GA to Charlotte, NC on a 53' Reefer (34°F continuous, 38,500 lbs) is $1,190.00. Carrier will be FMCSA-vetted prior to tender with continuous SMS check-calls.`
+        rawEmail: `From: ops@sample-shipper-2.example\nSubject: Reefer Lane Quote ATL -> CLT\n\nLooking for 53' reefer continuous 34F from Atlanta GA to Charlotte NC tomorrow morning. Weight is 38,500 lbs chilled poultry. Need vetted carrier only.`,
+        draftReply: `Hi Sample Shipper Two Ops,\n\nOur all-in rate for Atlanta, GA to Charlotte, NC on a 53' Reefer (34°F continuous, 38,500 lbs) is $1,190.00. Carrier will be FMCSA-vetted prior to tender with continuous SMS check-calls.`
       },
       {
         id: `q3`,
-        shipper: `Pacific Metals Supply`,
+        shipper: `Sample Shipper Three Supply`,
         lane: `Los Angeles, CA → Phoenix, AZ`,
         equipment: `48' Flatbed`,
         weight: `44,000 lbs`,
@@ -1826,12 +1827,12 @@
         pickupDate: `Dec 10, 2026`,
         rate: `$1,540`,
         status: `pending`,
-        rawEmail: `From: shipping@pacificmetals.example\nSubject: Flatbed w/ Tarps LA to PHX\n\nPlease quote 44,000 lbs tarped steel coils from Los Angeles, CA to Phoenix, AZ loading Dec 10. Must carry minimum $100K cargo.`,
-        draftReply: `Hello Pacific Metals Shipping,\n\nWe can move your 44,000 lbs tarped steel coils from Los Angeles, CA to Phoenix, AZ on Dec 10 via 48' Flatbed for $1,540.00 all-in. All assigned carriers meet $1M auto and $100K cargo minimums.`
+        rawEmail: `From: shipping@sample-shipper-3.example\nSubject: Flatbed w/ Tarps LA to PHX\n\nPlease quote 44,000 lbs tarped steel coils from Los Angeles, CA to Phoenix, AZ loading Dec 10. Must carry minimum $100K cargo.`,
+        draftReply: `Hello Sample Shipper Three Shipping,\n\nWe can move your 44,000 lbs tarped steel coils from Los Angeles, CA to Phoenix, AZ on Dec 10 via 48' Flatbed for $1,540.00 all-in. All assigned carriers meet $1M auto and $100K cargo minimums.`
       },
       {
         id: `q4`,
-        shipper: `Buckeye Electronics`,
+        shipper: `Sample Shipper Four Electronics`,
         lane: `Columbus, OH → Newark, NJ`,
         equipment: `53' Dry Van (High Value)`,
         weight: `36,000 lbs`,
@@ -1839,8 +1840,8 @@
         pickupDate: `Dec 11, 2026`,
         rate: `$1,920`,
         status: `pending`,
-        rawEmail: `From: freight@buckeyeelec.example\nSubject: Quote Request CMH to EWR Dec 11\n\nNeed quote for 53' dry van, 36,000 lbs consumer electronics from Columbus OH to Newark NJ. Strict anti-fraud carrier vetting required.`,
-        draftReply: `Hi Buckeye Freight Team,\n\nRate for Columbus, OH to Newark, NJ (53' Dry Van, 36,000 lbs Consumer Electronics, Dec 11 pickup) is $1,920.00 all-in. Carrier will pass our composite authority-age and COI verification prior to dispatch.`
+        rawEmail: `From: freight@sample-shipper-4.example\nSubject: Quote Request CMH to EWR Dec 11\n\nNeed quote for 53' dry van, 36,000 lbs consumer electronics from Columbus OH to Newark NJ. Strict anti-fraud carrier vetting required.`,
+        draftReply: `Hi Sample Shipper Four Team,\n\nRate for Columbus, OH to Newark, NJ (53' Dry Van, 36,000 lbs Consumer Electronics, Dec 11 pickup) is $1,920.00 all-in. Carrier will pass our composite authority-age and COI verification prior to dispatch.`
       }
     ];
 
@@ -1848,8 +1849,8 @@
       {
         id: `LD-4091`,
         lane: `Atlanta, GA → Charlotte, NC`,
-        driver: `M. Alvarez`,
-        carrier: `BlueRidge Freight`,
+        driver: `Test Driver A`,
+        carrier: `Demo Carrier Bravo`,
         missedPings: 2,
         messages: [
           { type: `outbound`, text: `CarrierShield Check-Call: Load #LD-4091 (ATL → CLT). Reply with current city and ETA.`, time: `08:00` },
@@ -1863,8 +1864,8 @@
       {
         id: `LD-4082`,
         lane: `Dallas, TX → Chicago, IL`,
-        driver: `T. Jenkins`,
-        carrier: `Heartland Express`,
+        driver: `Test Driver B`,
+        carrier: `Demo Carrier Alpha`,
         missedPings: 0,
         messages: [
           { type: `outbound`, text: `CarrierShield Check-Call: Load #LD-4082 (DAL → ORD). Reply with current location.`, time: `10:00` },
@@ -1874,8 +1875,8 @@
       {
         id: `LD-4104`,
         lane: `Los Angeles, CA → Phoenix, AZ`,
-        driver: `R. Chen`,
-        carrier: `Vanguard Regional`,
+        driver: `Test Driver C`,
+        carrier: `Demo Carrier Charlie`,
         missedPings: 0,
         messages: [
           { type: `outbound`, text: `CarrierShield Check-Call: Load #LD-4104 (LAX → PHX). Reply with status.`, time: `13:00` },
@@ -1885,8 +1886,8 @@
       {
         id: `LD-4110`,
         lane: `Columbus, OH → Newark, NJ`,
-        driver: `D. Kowalski`,
-        carrier: `Heartland Express`,
+        driver: `Test Driver D`,
+        carrier: `Demo Carrier Alpha`,
         missedPings: 1,
         messages: [
           { type: `outbound`, text: `CarrierShield Check-Call: Load #LD-4110 (CMH → EWR). Please confirm pickup departure.`, time: `14:00` },
@@ -2152,8 +2153,8 @@
       const minCargo = minCargoEl ? parseInt(minCargoEl.value, 10) : 100000;
 
       const sample = mode === `compliant`
-        ? { file: customFileName || `COI_Heartland_2026.pdf`, policy: `POL-88412-TX`, auto: 1000000, cargo: 250000, exp: `Nov 30, 2027` }
-        : { file: customFileName || `COI_Vanguard_2026.pdf`, policy: `POL-11904-CA`, auto: 750000, cargo: 100000, exp: `Aug 14, 2027` };
+        ? { file: customFileName || `COI_Demo_Alpha_2026.pdf`, policy: `POL-88412-TX`, auto: 1000000, cargo: 250000, exp: `Nov 30, 2027` }
+        : { file: customFileName || `COI_Demo_Charlie_2026.pdf`, policy: `POL-11904-CA`, auto: 750000, cargo: 100000, exp: `Aug 14, 2027` };
 
       const autoOk = sample.auto >= minAuto;
       const cargoOk = sample.cargo >= minCargo;
